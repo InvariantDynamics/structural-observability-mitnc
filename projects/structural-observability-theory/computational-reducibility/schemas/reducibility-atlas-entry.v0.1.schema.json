@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://structural-observability.local/schema/reducibility-atlas-entry.v0.1.json",
+  "title": "ReducibilityAtlasEntry",
+  "description": "A bounded, positive reducibility result derived from a ShortcutTrial.",
+  "type": "object",
+  "required": [
+    "entry_id",
+    "trial_id",
+    "system_id",
+    "frame_id",
+    "query_id",
+    "region_spec",
+    "horizon",
+    "tolerance",
+    "error_metric",
+    "cost_unit",
+    "shortcut_gain_log",
+    "coverage",
+    "claim_status",
+    "validity_scope",
+    "evidence_artifact"
+  ],
+  "properties": {
+    "entry_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "trial_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "system_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "frame_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "query_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "region_spec": {
+      "type": "object",
+      "minProperties": 1
+    },
+    "horizon": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "tolerance": {
+      "type": "number",
+      "minimum": 0
+    },
+    "error_metric": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cost_unit": {
+      "type": "string",
+      "minLength": 1
+    },
+    "shortcut_gain_log": {
+      "type": "number"
+    },
+    "coverage": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "claim_status": {
+      "type": "string",
+      "enum": [
+        "candidate_reducibility",
+        "supported_reducibility"
+      ]
+    },
+    "validity_scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence_artifact": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "additionalProperties": false
+}

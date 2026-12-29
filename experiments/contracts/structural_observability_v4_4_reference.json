@@ -1,0 +1,47 @@
+{
+  "artifact": "structural-observability-v4.4-primary-reference",
+  "version": "v0.1-source-freeze",
+  "suite": "structural_observability_pilot",
+  "base_seed": 202,
+  "config_count": 16,
+  "n_trials_per_config": 4,
+  "primary_report_sha256": "56ee497b3fb79f7a8d7e21aee324ab96de6295b9dd1ced487afa8e3f8cc7caf2",
+  "primary_projection": {
+    "excluded_row_paths": [
+      "chart_true_rank",
+      "mrr_chart_true_rank",
+      "mof_record.chart_coordinates",
+      "mof_record.diagnostic_fields.chart_divergence"
+    ],
+    "reason": "These auxiliary chart fields varied across the archived and fresh executions and do not feed the report's aggregate outcomes or structural-observability gate. Their instability remains an open fault."
+  },
+  "expected_overall": {
+    "basin_recall": 0.65625,
+    "mean_lift_vs_degree": 0.13589087010047043,
+    "mean_lift_vs_random": 0.4226648563661101,
+    "mean_mrr": 0.4731172702093045,
+    "mean_rank": 10.4375,
+    "mean_telemetry_mrr": 0.43990942947212003,
+    "mrr_delta_abs": 0.4226648563661101,
+    "mrr_inverse_observability_gap": -0.5140677584713153,
+    "mrr_lift_vs_best_single_channel": -0.10643725808760186,
+    "mrr_lift_vs_shuffled_anomaly": 0.03314379422952693,
+    "mrr_lift_vs_shuffled_telemetry": 0.15362762528357185,
+    "mrr_lift_vs_time_shuffled": -0.09867610834936683,
+    "mrr_null_adjusted_observability_recovery": 1.5140677584713154,
+    "mrr_recovery_denominator": 0.38945701562892565,
+    "mrr_recovery_denominator_valid": 0.9375,
+    "mrr_structural_to_telemetry_ratio": 1.6282997284791336,
+    "n_trials": 64,
+    "observable_fraction_incident": 0.949613037109375,
+    "passes_control_lift_gate": 0.03125,
+    "passes_structural_observability_gate": 0.015625,
+    "top5": 0.578125
+  },
+  "full_report_lineage": {
+    "archived_report_sha256": "b9b53411d4ba85cb611c7028114e2f0211c9fed3085c03dd0abb7b7bdce28415",
+    "source_freeze_environment_report_sha256": "3ee92287e2a492b5adff3c8c4ed2b9d56661480ad288dbd639ebfb879db6f039",
+    "markdown_report_sha256": "b136bff251cc12dac44e660783e46d6cbacbad667ddc8591535a3ec227b5c861"
+  },
+  "claim_boundary": "This contract verifies reproducibility of the bounded internal synthetic root-localization report after excluding declared unstable auxiliary chart fields. It grants no PS-3 causal, external-replication, or domain-general warrant."
+}

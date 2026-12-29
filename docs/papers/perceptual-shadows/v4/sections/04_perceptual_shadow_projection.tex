@@ -1,0 +1,6 @@
+\section{Perceptual Shadow as Projection}
+\label{sec:shadow}
+
+A \emph{perceptual shadow} is induced by a projection that suppresses (or distorts) telemetry dimensions required for reliable local inference. Operationally, we implement projection by selecting a subset of features and rescaling within the shadowed view. This mirrors real observability constraints: missing error telemetry, dropped exemplars, coarse aggregation, sampling gaps, or restricted cross-service correlation.
+
+Critically, perceptual shadow is not merely ``less information.'' In our experiments, shadowed projections alter \emph{vector directions} of local guidance even when the underlying incident regime (in the full telemetry) is unchanged, yielding structurally misleading navigation.

@@ -1,0 +1,36 @@
+\section{Structural Observability and the Mutual Observability Field}
+
+\subsection{System model and observability structure}
+
+Let a system $S$ consist of agents $A=\{a_1,\dots,a_n\}$. Each agent may observe other agents, be observed, and model its own observation process. At time $t$, define an observability graph
+\begin{equation}
+GO(t) = (V,E,W),
+\end{equation}
+where vertices $V$ index agents, directed edges $E \subset V \times V$ represent observability relations, and weights $W_{ij}$ encode fidelity, bandwidth, latency, or reliability of observation from agent $i$ to agent $j$.
+
+The observability graph provides a discrete relational substrate. It does not, by itself, determine how this structure is rendered intelligible to agents.
+
+Each agent $a_i$ operates under a \emph{Mutual Observability Frame} $F_i(t)$, which constrains the representational geometry, effective dimensionality, and resolution through which observability relations are interpreted. Frames may be shared across agents, inherited institutionally, or imposed by tooling, doctrine, or incentive structures.
+
+\subsection{Frame-indexed observability fields}
+
+Earlier formulations assumed a frame-independent embedding
+\begin{equation}
+MO(t) = \Phi(GO(t)),
+\end{equation}
+mapping discrete observability structure into a continuous manifold. This assumption is underdetermined: no unique geometry follows from relational data alone.
+
+We therefore replace this with a frame-indexed construction. Let $F$ denote a Mutual Observability Frame specifying a representational geometry, an effective dimensionality $k$, a resolution capacity $\rho$, and associated chart parameters. The \emph{Mutual Observability Field under frame $F$} is defined as
+\begin{equation}
+MO_F(t) = \Phi_F(GO(t)).
+\end{equation}
+
+The mapping $\Phi_F$ is constrained by the geometry imposed by $F$. Neighborhood structure, admissible embeddings, and metric classes are fixed in part by representational commitment rather than inferred uniquely from data. Non-uniqueness of $\Phi$ is therefore not a technical weakness but an epistemological fact: different frames induce non-isomorphic observability fields over the same relational substrate.
+
+Agents never encounter a frame-independent field. All observability is frame-conditioned.
+
+\subsection{Structural observability as a frame-bounded ceiling}
+
+Classical control theory defines observability as the ability to reconstruct internal state from outputs. In complex multi-agent systems, observability is structural: the topology and weights of $GO(t)$ bound what can be inferred even under ideal estimation.
+
+Frames introduce an additional constraint. Each frame defines a feasible region of intelligibility in dimensional--resolution space. When causally active dimensions lie outside this region, they cannot be reconstructed regardless of sampling density or estimator quality. The resulting limit is geometric and epistemic rather than statistical.

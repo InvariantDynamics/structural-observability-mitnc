@@ -1,0 +1,80 @@
+\section{Mathematical Appendix: Frame-Indexed Dimensional-Time and Observability Geometry}
+
+\subsection{Observability graph}
+
+Let
+\begin{equation}
+GO(t) = (V,E,W)
+\end{equation}
+denote the observability graph, where vertices index agents and weighted directed edges encode observation quality.
+
+\subsection{Frame-indexed graph-to-field mapping}
+
+Rather than a single embedding, we assume a family of mappings indexed by frame:
+\begin{equation}
+MO_F(t) = \Phi_F(GO(t)).
+\end{equation}
+
+Each $\Phi_F$ is constrained by the representational geometry specified by $F$. Practical instantiations may use spectral embeddings, diffusion maps, simplicial constructions, or other methods consistent with the chosen geometry. Sensitivity to frame choice is expected and diagnostically meaningful.
+
+\subsection{Metric tensor}
+
+Let $g^{(F)}_{ij}$ denote the induced metric on $MO_F(t)$. One principled construction derives $g^{(F)}$ from divergence functions on local belief states, yielding Fisher-information-type metrics. Alternatively, $g^{(F)}$ may be obtained as the pullback of a Euclidean metric under the embedding coordinates.
+
+\subsection{Connection and curvature}
+
+Given $g^{(F)}$, the Levi--Civita connection and Riemann curvature tensor are defined in the standard way. Curvature quantifies distortion in the induced observability geometry.
+
+\subsection{Perceptual shadow}
+
+Perceptual shadow under frame $F$ is defined as
+\begin{equation}
+PS_F(t) = \Pi_F(MO_F(t)) - MO_F(t).
+\end{equation}
+
+Interpretation: suppressed dimensional layers remain causally active but structurally collapsed.
+
+\subsection{Noise as curvature norm}
+
+Define experienced noise as
+\begin{equation}
+N_F(t) = \| R^{(F)}_{ijkl}(t) \|.
+\end{equation}
+
+This scalar summarizes projection-induced inconsistency, holonomy, and geodesic deviation in the induced geometry.
+
+\subsection{Dimensional-time}
+
+Dimensional-time $\tau_d$ indexes evolution of frames and intelligibility membranes:
+\begin{equation}
+\frac{d MO_F}{d \tau_d} \neq 0.
+\end{equation}
+
+Changes in $\tau_d$ correspond to shifts in representation, ontology, instrumentation, or interpretive regime.
+
+\subsection{Decision strings as geodesics}
+
+Decision trajectories may be represented as geodesics in the induced geometry:
+\begin{equation}
+\frac{d^2 x^i}{d \tau_d^2} + \Gamma^{(F)i}_{jk}\frac{dx^j}{d \tau_d}\frac{dx^k}{d \tau_d} = 0.
+\end{equation}
+
+Instability arises from curvature and from changes in frame.
+
+\subsection{Structural observability bound}
+
+One frame-conditioned observability functional is
+\begin{equation}
+SO_F(t) = \int_{MO_F} e^{-N_F(t)}\, dV.
+\end{equation}
+
+Observability decays as curvature increases; the bound reflects geometric rather than statistical limits.
+
+\subsection{Force perturbations}
+
+External or internal forces perturb both metric and frame feasibility:
+\begin{equation}
+g^{(F)}_{ij} = g^{(F,0)}_{ij} + \sum_k \alpha_k \Delta g^{(k)}_{ij}.
+\end{equation}
+
+Forces may also restrict admissible frames, shrinking the intelligibility membrane and accelerating perceptual shadow formation.

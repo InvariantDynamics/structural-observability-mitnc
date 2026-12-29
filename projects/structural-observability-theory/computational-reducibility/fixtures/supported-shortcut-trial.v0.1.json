@@ -1,0 +1,63 @@
+{
+  "trial_id": "rule110-block-density-h16-trial-001",
+  "system_id": "eca-rule-110-width-256",
+  "frame_id": "block-density-width-8",
+  "algorithm_class": "ridge-regression-surrogates-v0",
+  "query": {
+    "query_id": "mean-density-h16",
+    "observable": {
+      "kind": "mean_cell_density",
+      "spatial_scope": "all_cells"
+    },
+    "horizon": 16,
+    "tolerance": 0.05,
+    "error_metric": "absolute_error",
+    "evaluation_distribution_id": "synthetic-eca-split-v0"
+  },
+  "cost_model": {
+    "cost_model_id": "wall-clock-single-host-v0",
+    "unit": "wall_time_seconds",
+    "measurement_method": "measured",
+    "evaluation_queries": 100,
+    "amortization_queries": 1000,
+    "baseline": {
+      "execution": 1000.0,
+      "verification": 20.0
+    },
+    "shortcut": {
+      "frame_construction": 100.0,
+      "training": 200.0,
+      "inference": 50.0,
+      "verification": 10.0
+    }
+  },
+  "baseline_error": 0.0,
+  "shortcut_error": 0.03,
+  "baseline_coverage": 1.0,
+  "shortcut_coverage": 0.98,
+  "minimum_coverage": 0.95,
+  "comparability": {
+    "same_query": true,
+    "same_evaluation_set": true,
+    "same_error_metric": true,
+    "same_tolerance": true
+  },
+  "held_out_evaluation": true,
+  "required_controls": [
+    "random_frame",
+    "time_permuted"
+  ],
+  "controls": [
+    {
+      "name": "random_frame",
+      "passed": true,
+      "details": "Illustrative fixture only; no empirical result is asserted."
+    },
+    {
+      "name": "time_permuted",
+      "passed": true,
+      "details": "Illustrative fixture only; no empirical result is asserted."
+    }
+  ],
+  "minimum_log_gain": 0.0
+}

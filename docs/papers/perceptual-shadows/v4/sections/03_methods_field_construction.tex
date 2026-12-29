@@ -1,0 +1,31 @@
+\section{Construction of the Navigational Field (Methods)}
+\label{sec:methods}
+
+\subsection{Data and slices}
+We use a synthetic microservice-like generator (v0.2) that produces node telemetry over time with an injected incident window. We analyze three canonical conditions:
+\begin{enumerate}
+  \item Baseline slice (pre-incident),
+  \item Incident slice (full feature set),
+  \item Incident slice under a shadowed projection (feature suppression).
+\end{enumerate}
+Run configuration and metadata are archived alongside figures (see \texttt{run.json}, \texttt{params.json}, \texttt{config\_snapshot.json}).
+
+\subsection{Affinity and frame weighting}
+Let $S_{\text{tel}}$ be a telemetry affinity and $A$ a graph-derived affinity. The frame uses a convex blend
+\[
+S(\alpha)=\alpha S_{\text{tel}} + (1-\alpha)A,\qquad \alpha\in[0,1].
+\]
+We perform a sweep over $\alpha$ to address sensitivity to this choice (Appendix~\ref{app:robustness}).
+
+\subsection{Embedding}
+We compute a 2D embedding $\Phi_F$ of nodes using UMAP for primary visualizations and neighborhood definitions. To address stochasticity, we run seed sweeps (Appendix~\ref{app:robustness}), and we cross-check with a deterministic spectral embedding (Laplacian eigenmaps).
+
+\subsection{Potential and vector field}
+We define a scalar potential $U(v,t)$ from standardized telemetry features (``strain potential'' in the notebook) and define a local guidance vector field $V$ by finite-difference gradients in the embedded space (details in Appendix~\ref{app:math}).
+
+\subsection{Field inconsistency}
+We quantify local guidance disagreement via neighborhood cosine disagreement:
+\[
+I(v)=\frac{1}{k}\sum_{u\in \mathcal{N}_k(v)} \left(1-\cos\angle(V(v),V(u))\right).
+\]
+We report summary statistics (mean and upper quantiles) and compare impacted vs non-impacted nodes.

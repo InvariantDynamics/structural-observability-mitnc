@@ -1,0 +1,12 @@
+{
+  "fixture_id": "FOG3-DISCRETE-PATH-v0.1",
+  "status": "synthetic_formal_validation_only",
+  "fidelity_values": [0.0, 1.5, 1.0, 4.0],
+  "edge_lengths": [1.0, 0.5, 1.5],
+  "expected_edge_differences": [1.5, -0.5, 3.0],
+  "expected_normalized_differences": [1.5, -1.0, 2.0],
+  "non_claims": [
+    "Edge differences do not imply a differentiable observer manifold.",
+    "Edge lengths must be declared before normalized differences are used."
+  ]
+}

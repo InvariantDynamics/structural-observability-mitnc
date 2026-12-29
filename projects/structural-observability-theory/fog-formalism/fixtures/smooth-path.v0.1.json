@@ -1,0 +1,13 @@
+{
+  "fixture_id": "FOG3-SMOOTH-PATH-v0.1",
+  "status": "synthetic_formal_validation_only",
+  "fidelity_differential": [4.0, 3.0],
+  "tangent": [1.0, -1.0],
+  "parameter_rescale": 2.0,
+  "expected_path_derivative": 1.0,
+  "expected_rescaled_derivative": 2.0,
+  "non_claims": [
+    "The fixture does not validate an empirical observer-space field.",
+    "The path derivative is not an unqualified gradient."
+  ]
+}

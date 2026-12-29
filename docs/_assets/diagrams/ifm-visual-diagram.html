@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Integrated Forces Model</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 1200px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            color: #2d3748;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .header .subtitle {
+            font-size: 1.2em;
+            color: #718096;
+            font-weight: 400;
+        }
+        
+        .diagram-container {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            margin: 40px 0;
+        }
+        
+        .force {
+            position: absolute;
+            width: 200px;
+            text-align: center;
+            padding: 20px;
+            border-radius: 15px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .force:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        
+        .security-force {
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #e53e3e 0%, #c53030 100%);
+            color: white;
+        }
+        
+        .reliability-force {
+            bottom: 20px;
+            left: 10%;
+            background: linear-gradient(135deg, #3182ce 0%, #2c5282 100%);
+            color: white;
+        }
+        
+        .financial-force {
+            bottom: 20px;
+            right: 10%;
+            background: linear-gradient(135deg, #38a169 0%, #276749 100%);
+            color: white;
+        }
+        
+        .force-icon {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+        
+        .force-title {
+            font-size: 1.3em;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .force-subtitle {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+        
+        .integration-point {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            z-index: 10;
+            box-shadow: 0 10px 40px rgba(102, 126, 234, 0.5);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.05); }
+        }
+        
+        .integration-symbol {
+            font-size: 2.5em;
+            font-weight: 700;
+        }
+        
+        .integration-text {
+            font-size: 0.7em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 5px;
+        }
+        
+        /* Connection lines using SVG */
+        .connections {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        
+        .connections line {
+            stroke: #cbd5e0;
+            stroke-width: 3;
+            stroke-dasharray: 10, 5;
+        }
+        
+        .principles {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 40px;
+        }
+        
+        .principle {
+            padding: 25px;
+            border-radius: 15px;
+            background: #f7fafc;
+            border-left: 4px solid;
+        }
+        
+        .principle.security {
+            border-color: #e53e3e;
+        }
+        
+        .principle.reliability {
+            border-color: #3182ce;
+        }
+        
+        .principle.financial {
+            border-color: #38a169;
+        }
+        
+        .principle h3 {
+            font-size: 1.1em;
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+        
+        .principle p {
+            font-size: 0.9em;
+            color: #4a5568;
+            line-height: 1.6;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+        }
+        
+        .footer .core-principle {
+            font-size: 1.2em;
+            color: #4a5568;
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+        
+        .footer .tagline {
+            font-size: 0.9em;
+            color: #718096;
+        }
+        
+        @media (max-width: 768px) {
+            .principles {
+                grid-template-columns: 1fr;
+            }
+            
+            .diagram-container {
+                height: 500px;
+            }
+            
+            .force {
+                width: 150px;
+                padding: 15px;
+            }
+            
+            .reliability-force {
+                left: 5%;
+            }
+            
+            .financial-force {
+                right: 5%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>The Integrated Forces Model</h1>
+            <p class="subtitle">Where Security Force, Reliability Force, and Financial Force converge for optimal outcomes</p>
+        </div>
+        
+        <div class="diagram-container">
+            <svg class="connections" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <!-- Security to Integration Point -->
+                <line x1="50" y1="15" x2="50" y2="45" />
+                <!-- Reliability to Integration Point -->
+                <line x1="25" y1="80" x2="45" y2="55" />
+                <!-- Financial to Integration Point -->
+                <line x1="75" y1="80" x2="55" y2="55" />
+            </svg>
+            
+            <!-- Security Force -->
+            <div class="force security-force">
+                <div class="force-icon">🛡️</div>
+                <div class="force-title">Security Force</div>
+                <div class="force-subtitle">Risk Reduction & Threat Protection</div>
+            </div>
+            
+            <!-- Reliability Force -->
+            <div class="force reliability-force">
+                <div class="force-icon">⚡</div>
+                <div class="force-title">Reliability Force</div>
+                <div class="force-subtitle">Performance Excellence</div>
+            </div>
+            
+            <!-- Financial Force -->
+            <div class="force financial-force">
+                <div class="force-icon">💰</div>
+                <div class="force-title">Financial Force</div>
+                <div class="force-subtitle">Value Maximization</div>
+            </div>
+            
+            <!-- Integration Point -->
+            <div class="integration-point">
+                <div class="integration-symbol">⊕</div>
+                <div class="integration-text">Integration Point</div>
+            </div>
+        </div>
+        
+        <div class="principles">
+            <div class="principle security">
+                <h3>🛡️ Security Force</h3>
+                <p><strong>Mission:</strong> Protect data, systems, and customers from cyber threats through preventive controls, threat detection, and rapid incident response.</p>
+                <p style="margin-top: 10px;"><strong>Integration:</strong> Security automation reduces operational costs while improving posture. Observability enables forensics.</p>
+            </div>
+            
+            <div class="principle reliability">
+                <h3>⚡ Reliability Force</h3>
+                <p><strong>Mission:</strong> Deliver consistent, predictable service through SLO-driven engineering, proactive monitoring, and continuous improvement.</p>
+                <p style="margin-top: 10px;"><strong>Integration:</strong> Security incidents are reliability incidents. Cost optimization enables better resource allocation for resilience.</p>
+            </div>
+            
+            <div class="principle financial">
+                <h3>💰 Financial Force</h3>
+                <p><strong>Mission:</strong> Maximize business value from every infrastructure dollar through visibility, optimization, and value-driven decisions.</p>
+                <p style="margin-top: 10px;"><strong>Integration:</strong> Eliminating waste reduces attack surface and operational complexity. Right-sizing improves both cost and reliability.</p>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p class="core-principle">"Every decision optimizes across all three forces simultaneously."</p>
+            <p class="tagline">The Integrated Forces Model — Where Forces Combine for Optimal Outcomes</p>
+        </div>
+    </div>
+</body>
+</html>

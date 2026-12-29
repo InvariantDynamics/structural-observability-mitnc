@@ -1,0 +1,17 @@
+{
+  "embedding": {
+    "method": "umap",
+    "metric": "euclidean",
+    "min_dist": 0.1,
+    "n_neighbors": 12,
+    "random_state": 7
+  },
+  "notebook": "ps_v3_mof_applied_experiments",
+  "toy": {
+    "incident_len": 55,
+    "incident_start": 140,
+    "n_services": 18,
+    "t_steps": 240
+  },
+  "version": "v0.2"
+}

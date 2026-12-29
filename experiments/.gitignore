@@ -1,0 +1,16 @@
+# Data + artifacts (keep reproducible outputs out of git by default)
+data/
+artifacts/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+*.so
+.venv/
+
+# OS
+.DS_Store

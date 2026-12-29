@@ -1,0 +1,387 @@
+{
+  "schema_version": "so.eca_reducibility_protocol.v0.3",
+  "protocol_id": "eca_reducibility_benchmark_v0_3",
+  "claim_classification": "contract_only_not_measurement_evidence",
+  "scientific_claim_ready": false,
+  "stage_scope": {
+    "slice_id": "rule90_nonidentity_shortcut_preregistration",
+    "contract_only": true,
+    "measurement_execution_authorized": false,
+    "calibration_read_authorized": false,
+    "primary_evaluation_authorized": false,
+    "replication_authorized": false,
+    "ordered_next_artifacts": [
+      "so.eca_rule90_generator_validation.v0.3",
+      "so.eca_rule90_analysis_spec.v0.3",
+      "so.eca_rule90_calibration_lock.v0.3",
+      "so.eca_rule90_held_out_execution.v0.3"
+    ]
+  },
+  "goal": "Preregister a non-identity, instance-specific exact-state shortcut for additive Rule 90 before generator validation, calibration access, timing, or held-out execution.",
+  "boundary": "Synthetic elementary cellular automata with periodic width 521, exact-state queries at power-of-two horizons, one declared Rule 90 algebraic shortcut, matched destructive and no-geometry controls, and separate host-relative timing and deterministic operation diagnostics.",
+  "non_goals": [
+    "prove absolute computational reducibility or irreducibility",
+    "claim blind discovery of the Rule 90 shortcut",
+    "validate neural geometry or Structural Neural Observability",
+    "generalize from Rule 90 to Rules 30 or 110",
+    "tune horizons, width, fidelity, controls, or timing gates after calibration or held-out access",
+    "treat heterogeneous operation counts as architecture-independent complexity evidence"
+  ],
+  "theory_basis": {
+    "candidate_rule": 90,
+    "algebraic_class": "additive_linear_cellular_automaton_over_gf2",
+    "one_step_operator": "sigma_plus_sigma_inverse_over_gf2",
+    "power_of_two_identity": "F_90^(2^k)(x)_i = x_(i-2^k) XOR x_(i+2^k)",
+    "derivation_scope": "Frobenius_identity_in_characteristic_two",
+    "primary_references": [
+      {
+        "citation": "Martin, Odlyzko, and Wolfram (1984), Algebraic properties of cellular automata",
+        "doi": "10.1007/BF01223745"
+      },
+      {
+        "citation": "Tadaki and Matsufuji (1993), Periodicity in One-Dimensional Finite Linear Cellular Automata",
+        "doi": "10.1143/ptp/89.2.325"
+      }
+    ]
+  },
+  "hypotheses": [
+    {
+      "hypothesis_id": "H_ECA_R90_1",
+      "statement": "The preregistered two-shift XOR algorithm exactly reproduces Rule 90 at every declared power-of-two horizon on primary and replication splits."
+    },
+    {
+      "hypothesis_id": "H_ECA_R90_2",
+      "statement": "Matched single-shift, permuted-frame, and independent-Bernoulli controls fail the exact-state gate."
+    },
+    {
+      "hypothesis_id": "H_ECA_R90_3",
+      "statement": "The Rule 90 shortcut has a strictly positive paired wall-clock gain interval for at least three adjacent declared horizons on both primary and replication splits."
+    },
+    {
+      "hypothesis_id": "H_ECA_R90_4",
+      "statement": "Applying the same fixed shortcut to Rules 30 and 110 does not create a supported atlas entry."
+    }
+  ],
+  "systems": {
+    "family": "elementary_cellular_automata",
+    "rules": [30, 90, 110],
+    "recognition_library": [30, 90, 110],
+    "candidate_rule": 90,
+    "guardrail_rules": [30, 110],
+    "out_of_library_rule": 54,
+    "out_of_library_decision": "ABSTAIN",
+    "width": 521,
+    "boundary_condition": "periodic",
+    "instances_per_seed": 64,
+    "periodic_alias_guard": "for_every_horizon_h_two_h_mod_width_must_be_nonzero"
+  },
+  "queries": [
+    {
+      "query_id": "exact_state_h32",
+      "observable": {"kind": "binary_cell_state", "spatial_scope": "all_cells"},
+      "horizon": 32,
+      "tolerance": 0.0,
+      "error_metric": "cell_error_rate"
+    },
+    {
+      "query_id": "exact_state_h64",
+      "observable": {"kind": "binary_cell_state", "spatial_scope": "all_cells"},
+      "horizon": 64,
+      "tolerance": 0.0,
+      "error_metric": "cell_error_rate"
+    },
+    {
+      "query_id": "exact_state_h128",
+      "observable": {"kind": "binary_cell_state", "spatial_scope": "all_cells"},
+      "horizon": 128,
+      "tolerance": 0.0,
+      "error_metric": "cell_error_rate"
+    },
+    {
+      "query_id": "exact_state_h256",
+      "observable": {"kind": "binary_cell_state", "spatial_scope": "all_cells"},
+      "horizon": 256,
+      "tolerance": 0.0,
+      "error_metric": "cell_error_rate"
+    }
+  ],
+  "frame_and_algorithm": {
+    "frame_id": "raw_identity",
+    "frame_transform": "identity",
+    "algorithm_id": "rule90_power_of_two_xor_shift_v0",
+    "algorithm_class": "declared_closed_form_algebraic_shortcut",
+    "algorithm_selection": "supplied_from_declared_rule_structure_not_discovered_from_evaluation_data",
+    "applicable_rule": 90,
+    "applicable_horizons": [32, 64, 128, 256],
+    "fitted_parameters": false,
+    "formula": "roll(x,+h) XOR roll(x,-h)",
+    "guardrail_application": "apply_the_same_fixed_formula_without_rule_specific_tuning"
+  },
+  "split_policy": {
+    "assignment_unit": "latent_fixture_instance",
+    "cross_role_overlap_policy": "zero_for_every_seed_namespace_and_latent_instance_id",
+    "roles": [
+      {
+        "role": "METRIC_TRAINING",
+        "latent_instance_id_prefix": "v0_3_metric_training",
+        "allowed_use": "generator_and_measurement_adapter_validation_only_no_parameter_fitting",
+        "seeds": {
+          "latent_generation": [61001, 61002],
+          "observation_noise": [61101, 61102],
+          "missingness": [61201, 61202],
+          "control_transform": [61301, 61302]
+        }
+      },
+      {
+        "role": "CALIBRATION",
+        "latent_instance_id_prefix": "v0_3_calibration",
+        "allowed_use": "execute_frozen_timing_harness_and_emit_no_tuning_calibration_lock_only",
+        "seeds": {
+          "latent_generation": [62001, 62002],
+          "observation_noise": [62101, 62102],
+          "missingness": [62201, 62202],
+          "control_transform": [62301, 62302]
+        }
+      },
+      {
+        "role": "PRIMARY_EVALUATION",
+        "latent_instance_id_prefix": "v0_3_primary_evaluation",
+        "allowed_use": "evaluate_once_against_frozen_analysis_spec_and_calibration_lock_only",
+        "seeds": {
+          "latent_generation": [63001, 63002],
+          "observation_noise": [63101, 63102],
+          "missingness": [63201, 63202],
+          "control_transform": [63301, 63302]
+        }
+      },
+      {
+        "role": "REPLICATION",
+        "latent_instance_id_prefix": "v0_3_replication",
+        "allowed_use": "independent_replication_against_the_same_frozen_artifact_chain_only",
+        "seeds": {
+          "latent_generation": [64001, 64002],
+          "observation_noise": [64101, 64102],
+          "missingness": [64201, 64202],
+          "control_transform": [64301, 64302]
+        }
+      }
+    ]
+  },
+  "seed_namespace_policy": {
+    "namespaces": [
+      "latent_generation",
+      "observation_noise",
+      "missingness",
+      "control_transform"
+    ],
+    "same_configuration_and_seed": "byte_identical_semantic_payload",
+    "different_latent_generation_seed": "semantic_payload_sha256_must_change",
+    "identifier_only_seed_effect": "forbidden",
+    "semantic_reproducibility_required": true
+  },
+  "initial_state_realization_policy": {
+    "latent_generation": "seeded_binary_state",
+    "observation_noise": "seeded_bit_flip_applied_before_system_realization",
+    "observation_noise_probability": 0.01,
+    "missingness": "seeded_mask_applied_before_system_realization",
+    "missingness_probability": 0.01,
+    "missing_value_fill": 0,
+    "realized_system_initial_state": "post_nuisance_binary_state",
+    "observer_receives": "exact_realized_system_initial_state",
+    "scoring_target": "declared_rule_evolution_of_realized_system_initial_state",
+    "pre_nuisance_latent_used_as_scoring_truth": false,
+    "partial_observation_claim": false
+  },
+  "control_policy": {
+    "required_controls": [
+      "single_shift_ablation",
+      "permuted_frame",
+      "independent_bernoulli_no_geometry",
+      "replication_exact",
+      "timing_interval_positive",
+      "guardrail_rule_rejection"
+    ],
+    "controls": [
+      {
+        "control_id": "single_shift_ablation",
+        "role": "DESTRUCTIVE_CONTROL",
+        "transform": "retain_only_roll_x_plus_h",
+        "expected_decision": "REJECT"
+      },
+      {
+        "control_id": "permuted_frame",
+        "role": "DESTRUCTIVE_CONTROL",
+        "transform": "seeded_cell_coordinate_permutation_without_inverse",
+        "expected_decision": "REJECT"
+      },
+      {
+        "control_id": "independent_bernoulli_no_geometry",
+        "role": "NO_GEOMETRY_CONTROL",
+        "transform": "seeded_independent_bernoulli_half_features",
+        "expected_decision": "REJECT"
+      }
+    ],
+    "same_latent_and_nuisance_instances_across_candidate_and_controls": true,
+    "expected_decision_usage": "posthoc_gate_comparison_only",
+    "failed_controls": "preserve_and_block_atlas_entry"
+  },
+  "provenance_firewall": {
+    "observer_adapter_allowed_inputs": [
+      "observed_frame",
+      "query_horizon",
+      "periodic_width",
+      "declared_algorithm_id"
+    ],
+    "observer_adapter_forbidden_inputs": [
+      "latent_truth",
+      "future_state",
+      "scoring_target",
+      "expected_control_decision",
+      "primary_or_replication_metrics"
+    ],
+    "scoring_feedback_to_observer_adapter": "forbidden",
+    "truth_consumption_by_observer_adapter": "forbidden"
+  },
+  "precalibration_analysis_spec": {
+    "required_before_calibration_payload_read": true,
+    "calibration_results_allowed": false,
+    "required_binding": "protocol_and_generator_validation_ids_and_canonical_sha256",
+    "required_fields": [
+      "fidelity_decision_rule",
+      "timing_decision_rule",
+      "paired_repeat_aggregation",
+      "interval_method",
+      "tie_break",
+      "failure_rule",
+      "independent_fidelity_unit",
+      "timing_repeat_unit"
+    ],
+    "posthoc_revision_after_calibration_access": "forbidden"
+  },
+  "timing_policy": {
+    "clock": "perf_counter",
+    "warmup_runs": 5,
+    "repeat_count": 51,
+    "aggregation": "median",
+    "paired_baseline_and_shortcut_order": "alternating_by_repeat",
+    "interval_method": "paired_repeat_empirical_quantile",
+    "interval_quantiles": [0.025, 0.975],
+    "minimum_log_gain": 0.0,
+    "primary_and_replication_reported_separately": true,
+    "machine_metadata_fields": [
+      "python_version",
+      "platform_system",
+      "platform_release",
+      "machine",
+      "processor",
+      "numpy_version",
+      "perf_counter_resolution_seconds"
+    ]
+  },
+  "cost_policy": {
+    "atlas_eligible_cost_unit": "wall_clock_seconds",
+    "baseline": "full_stepwise_eca_rollout_plus_exact_state_verification",
+    "shortcut": "two_periodic_shifts_plus_xor_plus_exact_state_verification",
+    "shared_setup_excluded_equally": [
+      "python_process_startup",
+      "protocol_loading",
+      "initial_state_generation"
+    ],
+    "construction_and_training_cost": "zero_no_fitted_state_or_learned_parameters",
+    "per_query_normalization": true,
+    "deterministic_diagnostics": {
+      "baseline_cell_updates": "width_times_horizon_times_instance_count",
+      "shortcut_shifted_cells": "two_times_width_times_instance_count",
+      "shortcut_xor_cells": "width_times_instance_count",
+      "cross_operation_scalarization": "forbidden"
+    },
+    "architecture_independent_complexity_claim": "forbidden"
+  },
+  "admission_gate": {
+    "gate_id": "eca_v0_3_rule90_nonidentity_shortcut",
+    "candidate_rule": 90,
+    "required_exact_horizons": [32, 64, 128, 256],
+    "minimum_adjacent_positive_timing_horizons": 3,
+    "primary_and_replication_must_pass_independently": true,
+    "candidate_fidelity": "zero_cell_error",
+    "required_control_decision": "all_required_controls_pass",
+    "guardrail_supported_entries_allowed": 0,
+    "out_of_library_decision": "ABSTAIN",
+    "claim_if_passed": "synthetic_known_algebraic_shortcut_supported_within_declared_scope_only",
+    "scientific_claim_ready": false,
+    "failure_action": "preserve_failure_and_stop_without_posthoc_protocol_widening"
+  },
+  "artifact_lineage_policy": {
+    "missing_or_mismatched_binding": "fail_closed",
+    "required_binding_chain": [
+      {
+        "artifact_schema": "so.eca_rule90_generator_validation.v0.3",
+        "must_bind": ["protocol_id", "protocol_canonical_sha256"]
+      },
+      {
+        "artifact_schema": "so.eca_rule90_analysis_spec.v0.3",
+        "must_bind": [
+          "protocol_id",
+          "protocol_canonical_sha256",
+          "generator_validation_id",
+          "generator_validation_canonical_sha256"
+        ]
+      },
+      {
+        "artifact_schema": "so.eca_rule90_calibration_lock.v0.3",
+        "must_bind": [
+          "protocol_id",
+          "protocol_canonical_sha256",
+          "generator_validation_id",
+          "generator_validation_canonical_sha256",
+          "analysis_spec_id",
+          "analysis_spec_canonical_sha256"
+        ]
+      },
+      {
+        "artifact_schema": "so.eca_rule90_held_out_execution.v0.3",
+        "must_bind": [
+          "protocol_id",
+          "protocol_canonical_sha256",
+          "generator_validation_id",
+          "generator_validation_canonical_sha256",
+          "analysis_spec_id",
+          "analysis_spec_canonical_sha256",
+          "calibration_lock_id",
+          "calibration_lock_canonical_sha256"
+        ]
+      }
+    ]
+  },
+  "artifact_policy": {
+    "generated_payload_location": "outside_git",
+    "protocol_contains_measurement_results": false,
+    "report_destination_state": "absent_or_empty",
+    "raw_latent_or_observed_states_written": false,
+    "negative_results_preserved": true,
+    "source_bindings": "canonical_sha256_required",
+    "future_execution_package_file_set": [
+      "generator_validation.json",
+      "analysis_spec.json",
+      "calibration_lock.json",
+      "held_out_report.json",
+      "validation.json",
+      "summary.md",
+      "manifest.json"
+    ]
+  },
+  "neural_geometry_alignment": {
+    "repository": "InvariantDynamics/neural-geometry",
+    "reviewed_branch": "codex/stage2-known-geometry-preregistration",
+    "reviewed_head": "111bcd6fa29afacee262c7c16660f946c1c614ee",
+    "known_geometry_protocol_path": "protocols/measurement_contracts/known_geometry_measurement_protocol_v1.json",
+    "known_geometry_protocol_id": "known_geometry_measurement_protocol_v1",
+    "known_geometry_protocol_canonical_sha256": "e1bcfbca779a8a6461f2b436e93691a8f9b050526e894b7da33047b3f73e1d70",
+    "formal_metric_protocol_path": "protocols/metric_contracts/sno_formal_metrics_v1.json",
+    "formal_metric_protocol_id": "sno_formal_metrics_v1_reference_contract",
+    "formal_metric_protocol_canonical_sha256": "de241a2a32e0799ea6e9555e82d4a607a6e19d2035f7bc82bf88596c4cb5fbe1",
+    "alignment_scope": "governance_semantics_only",
+    "metric_relation": "CRG_is_distinct_from_PS_SO_LGD_OME_and_does_not_validate_them",
+    "runtime_dependency": false
+  }
+}

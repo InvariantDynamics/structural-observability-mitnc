@@ -1,0 +1,25 @@
+#!/usr/bin/env python3
+"""Validate the bounded MOF-family external appraisal package."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from ps_suite.critical_band_mof123_external_appraisal import (
+    PACKAGE_RELATIVE,
+    validate_critical_band_mof123_external_appraisal,
+)
+
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def main() -> int:
+    result = validate_critical_band_mof123_external_appraisal(ROOT / PACKAGE_RELATIVE, ROOT)
+    print(json.dumps(result, indent=2))
+    return 0 if result["valid"] else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

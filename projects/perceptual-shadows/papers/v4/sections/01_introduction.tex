@@ -1,0 +1,19 @@
+\section{Introduction}
+\label{sec:intro}
+
+\noindent \textbf{Claim (empirically demonstrated).} Limited observability can distort \emph{local navigational guidance} in a complex system, even when the underlying dynamics are unchanged. We refer to this distortion as a \emph{perceptual shadow}: an observer-relative projection that collapses distinctions needed for reliable local inference, producing systematically misleading trajectories of investigation and remediation.
+
+\medskip
+This paper is experiment-aligned. We first define the observability object and the construction used in our notebook experiments, then present results, then interpret their organizational implications. Legacy theory-forward material from v3 is preserved in Appendix~\ref{app:legacy} for continuity and provenance.
+
+\medskip
+\textbf{Contributions.}
+\begin{enumerate}
+  \item A reproducible construction of an observer-relative navigational field on an observability graph, using an embedding + neighborhood structure + a potential-derived vector field.
+  \item A computable metric of \emph{field inconsistency} (local guidance disagreement) that correlates with navigational failure.
+  \item Robustness checks addressing common validity critiques: (i) weight sensitivity (``magic ratio''), (ii) stochastic embedding persistence, and (iii) deterministic spectral cross-check.
+  \item A ``shadowed'' condition in which the potential is computed only from observable features, demonstrating degradation and/or misdirection of guidance under projection constraints.
+\end{enumerate}
+
+\medskip
+\textbf{Scope and non-claims.} We do not claim a universal manifold structure or rely on Riemannian curvature tensors as primary evidence in the main text; geometric language is used only insofar as it matches measured quantities in discrete experiments (Appendix~\ref{app:math}).

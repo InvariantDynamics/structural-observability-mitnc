@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://structural-observability.local/schema/shortcut-trial.v0.1.json",
+  "title": "ShortcutTrial",
+  "description": "An observer-relative test of a computational shortcut against a matched baseline.",
+  "type": "object",
+  "required": [
+    "trial_id",
+    "system_id",
+    "frame_id",
+    "algorithm_class",
+    "query",
+    "cost_model",
+    "baseline_error",
+    "shortcut_error",
+    "baseline_coverage",
+    "shortcut_coverage",
+    "minimum_coverage",
+    "comparability",
+    "held_out_evaluation",
+    "required_controls",
+    "controls"
+  ],
+  "properties": {
+    "trial_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "system_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "frame_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "algorithm_class": {
+      "type": "string",
+      "minLength": 1
+    },
+    "query": {
+      "$ref": "https://structural-observability.local/schema/reducibility-query.v0.1.json"
+    },
+    "cost_model": {
+      "$ref": "https://structural-observability.local/schema/cost-model.v0.1.json"
+    },
+    "baseline_error": {
+      "type": "number",
+      "minimum": 0
+    },
+    "shortcut_error": {
+      "type": "number",
+      "minimum": 0
+    },
+    "baseline_coverage": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "shortcut_coverage": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minimum_coverage": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "comparability": {
+      "type": "object",
+      "required": [
+        "same_query",
+        "same_evaluation_set",
+        "same_error_metric",
+        "same_tolerance"
+      ],
+      "properties": {
+        "same_query": {
+          "type": "boolean"
+        },
+        "same_evaluation_set": {
+          "type": "boolean"
+        },
+        "same_error_metric": {
+          "type": "boolean"
+        },
+        "same_tolerance": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "held_out_evaluation": {
+      "type": "boolean"
+    },
+    "required_controls": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "controls": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "passed"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "passed": {
+            "type": "boolean"
+          },
+          "details": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "minimum_log_gain": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "additionalProperties": false
+}

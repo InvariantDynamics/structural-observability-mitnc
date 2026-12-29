@@ -1,0 +1,51 @@
+{
+  "artifact": "ps3-constructed-guidance-seed606-v4.4.7-reference-v0.1",
+  "raw_file_sha256": {
+    "constructed-guidance-report.json": "c415a1410f666c9edfde345b54ee3294ffdb372e4ab7cc39a8b47afef82e7f86",
+    "constructed-guidance-report.md": "752307a4ffba309e8570485ea5a9928930ea97a4c2b64f5e36dba935cc34fdd4",
+    "execution-state.json": "7a3a7b78950525268712dde723381b05d0218b8be794f804db4f52fa6daa5ab7",
+    "preaccess-validation.json": "a8e372ac0cfb0c3a7ad969cd680d2bdbc55ca63826c6975b5cd3568c88499759"
+  },
+  "expected_state": {
+    "status": "COMPLETED_CONSUMED_NO_RERUN",
+    "base_seed": 606,
+    "execution_count": 1,
+    "execution_started": true,
+    "seed_606_accessed": true,
+    "result_complete": true,
+    "rerun_authorized": false,
+    "gate_status": "internal_constructed_ps3_candidate_supported",
+    "bounded_warrant": "INTERNAL_SAME_GENERATOR_CONSTRUCTED_PS3_CANDIDATE_ONLY",
+    "report_sha256": "c415a1410f666c9edfde345b54ee3294ffdb372e4ab7cc39a8b47afef82e7f86"
+  },
+  "expected_analysis": {
+    "gate_status": "internal_constructed_ps3_candidate_supported",
+    "bounded_warrant": "INTERNAL_SAME_GENERATOR_CONSTRUCTED_PS3_CANDIDATE_ONLY",
+    "all_design_gates_pass": true,
+    "all_outcome_gates_pass": true,
+    "paired_world_unit_count": 32,
+    "world_decision_count_per_arm": 64,
+    "primary_mean": 1.0,
+    "primary_ci_low": 1.0,
+    "primary_ci_high": 1.0,
+    "sham_mean": 0.0,
+    "sham_ci_low": 0.0,
+    "sham_ci_high": 0.0,
+    "guidance_divergence_mean": 1.0,
+    "guidance_divergence_ci_low": 1.0,
+    "guidance_divergence_ci_high": 1.0,
+    "identical_missing_mask_rate": 1.0,
+    "ps1_full_distinction_rate": 1.0,
+    "ps1_sham_preservation_rate": 1.0,
+    "ps1_restricted_collapse_rate": 1.0,
+    "restricted_action_identity_rate": 1.0
+  },
+  "expected_access_audit": {
+    "base_seed": 606,
+    "seed_606_accessed": true,
+    "execution_count": 1,
+    "rerun_authorized": false,
+    "seed_505_reused": false
+  },
+  "claim_boundary": "Internal same-generator constructed PS-3 candidate only. Complete telemetry remains a calibration reference; no natural-frame, Structural Observability superiority, external, real-incident, domain-general, operational, or intervention warrant."
+}

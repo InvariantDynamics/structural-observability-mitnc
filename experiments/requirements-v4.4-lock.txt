@@ -1,0 +1,23 @@
+# Reexecution lock for the Structural Observability v4.4 64-trial suite.
+#
+# Python used for the source-freeze verification: CPython 3.14.7.
+# The archived environment did not include an immutable interpreter lock. That
+# omission remains visible because the auxiliary chart diagnostics were not
+# stable across executions.
+
+attrs==26.1.0
+joblib==1.5.3
+jsonschema-specifications==2025.9.1
+jsonschema==4.25.1
+networkx==3.6.1
+numpy==2.3.5
+pandas==2.3.3
+python-dateutil==2.9.0.post0
+pytz==2026.3.post1
+referencing==0.37.0
+rpds-py==2026.6.3
+scikit-learn==1.7.2
+scipy==1.16.2
+six==1.17.0
+threadpoolctl==3.6.0
+tzdata==2026.3

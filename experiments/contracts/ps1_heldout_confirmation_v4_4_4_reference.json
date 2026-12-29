@@ -1,0 +1,42 @@
+{
+  "artifact": "ps1-heldout-confirmation-reference-v4.4.4",
+  "result_scope": "One-time same-generator confirmation of the constructed PS-1 measurement contract only.",
+  "float_absolute_tolerance": 1e-15,
+  "raw_file_sha256": {
+    "execution-state.json": "8bdc8a8df72744577a4dc97e4142afdfaea961328ce2ba825c3e9442787afa21",
+    "frozen-suite-report.json": "c14b8efa853cc637a2b3dca34cb005319cc8b5dcfc232782f68e9f3bf3952a69",
+    "heldout-confirmation-report.json": "87e90d9c06c4b66d6741859354a1298040c4210bb3e4931290ff185f40878127",
+    "heldout-confirmation-report.md": "e7038d9dd8d4aefff80fd93ab79e30be401f09dd9a8fe271d1e5a0520844ca5a",
+    "preaccess-validation.json": "10882e09a717b79c2bd944d734ed2df9ccf18659dc8ad490ef3f1ad537eeef4c"
+  },
+  "expected_values": {
+    "confirmation_status": "ps1_same_generator_confirmation_supported",
+    "bounded_warrant": "CONSTRUCTED_PS1_SAME_GENERATOR_CONFIRMATION_ONLY",
+    "frozen_suite_gate_status": "ps1_measurement_contract_supported",
+    "access_audit.base_seed": 404,
+    "access_audit.heldout_seed_accessed": true,
+    "access_audit.execution_count": 1,
+    "access_audit.rerun_authorized": false,
+    "access_audit.next_unread_seed": 505,
+    "access_audit.next_unread_seed_accessed": false,
+    "descriptive_outcomes.pair_count": 32,
+    "descriptive_outcomes.minimum_full_observation_distance": 0.3385848850753244,
+    "descriptive_outcomes.minimum_sham_observation_distance": 0.43694047654171103,
+    "descriptive_outcomes.maximum_restricted_absolute_difference": 0.0,
+    "descriptive_outcomes.full_decoder_accuracy": 1.0,
+    "descriptive_outcomes.sham_decoder_accuracy": 1.0,
+    "descriptive_outcomes.restricted_pair_collapse_rate": 1.0,
+    "descriptive_outcomes.identical_missing_mask_rate": 1.0,
+    "fault_disposition.PS3-FINDING-MEASUREMENT-05": "CONFIRMED_WITHIN_SAME_SYNTHETIC_GENERATOR",
+    "fault_disposition.PS3-FINDING-DESIGN-03": "OPEN_BLOCKING"
+  },
+  "required_withheld_warrants": [
+    "NO_PS2_REPRESENTATION_DISTORTION_WARRANT",
+    "NO_PS3_ATTRIBUTION_WARRANT",
+    "NO_STRUCTURAL_OBSERVABILITY_SUPERIORITY_WARRANT",
+    "NO_EXTERNAL_REPLICATION_WARRANT",
+    "NO_REAL_INCIDENT_VALIDATION_WARRANT",
+    "NO_DOMAIN_GENERALIZATION_WARRANT",
+    "NO_INTERVENTION_AUTHORITY"
+  ]
+}

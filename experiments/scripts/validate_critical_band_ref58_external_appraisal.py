@@ -1,0 +1,30 @@
+#!/usr/bin/env python3
+"""Validate the locked REF-5 / REF-8 external appraisal package."""
+
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+from ps_suite.critical_band_ref58_external_appraisal import (
+    PACKAGE_RELATIVE,
+    validate_critical_band_ref58_external_appraisal,
+)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--repo-root", type=Path, default=Path.cwd())
+    parser.add_argument("--package", type=Path)
+    args = parser.parse_args()
+    root = args.repo_root.resolve()
+    package = args.package.resolve() if args.package else root / PACKAGE_RELATIVE
+    result = validate_critical_band_ref58_external_appraisal(package, root)
+    print(json.dumps(result, indent=2))
+    return 0 if result["valid"] else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+

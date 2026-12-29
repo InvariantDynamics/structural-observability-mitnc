@@ -1,0 +1,23 @@
+{
+  "artifact": "ps1-constructed-collapse-v4.4.3-result-reference-v0.1",
+  "report_locator": "workspace://work/ps1-v4.4.3-measurement-calibration/ps1_constructed_collapse_calibration.json",
+  "report_sha256": "633e9ac26115f75a7b772b33bc8db565fa8ea06cf30c10a149ac5d1cf80d7293",
+  "float_absolute_tolerance": 1e-15,
+  "expected_values": {
+    "suite_version": "v4.4.3-ps1-measurement-calibration",
+    "pair_count": 32,
+    "future_heldout_seed.accessed": false,
+    "analysis.gate_status": "ps1_measurement_contract_supported",
+    "analysis.all_design_gates_pass": true,
+    "analysis.all_outcome_gates_pass": true,
+    "analysis.bounded_warrant": "CONSTRUCTED_PS1_MEASUREMENT_CALIBRATION_ONLY",
+    "analysis.descriptive_outcomes.minimum_full_observation_distance": 0.3352986430061043,
+    "analysis.descriptive_outcomes.minimum_sham_observation_distance": 0.433044028548212,
+    "analysis.descriptive_outcomes.maximum_restricted_absolute_difference": 0.0,
+    "analysis.descriptive_outcomes.full_decoder_accuracy": 1.0,
+    "analysis.descriptive_outcomes.sham_decoder_accuracy": 1.0,
+    "analysis.descriptive_outcomes.restricted_pair_collapse_rate": 1.0,
+    "analysis.descriptive_outcomes.identical_missing_mask_rate": 1.0
+  },
+  "claim_boundary": "The reference freezes a constructed PS-1 measurement calibration only. It grants no telemetry-superiority, PS-2, PS-3, external, real-incident, domain-general, or intervention warrant."
+}

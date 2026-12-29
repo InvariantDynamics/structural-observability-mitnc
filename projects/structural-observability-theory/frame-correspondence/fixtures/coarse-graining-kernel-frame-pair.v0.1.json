@@ -1,0 +1,38 @@
+{
+  "schema_version": "0.1",
+  "fixture_id": "f03-coarse-graining-kernel-frame-pair-v0.1",
+  "contract": {
+    "schema_version": "0.1",
+    "contract_id": "cmp-three-to-two-category-kernel-v0.1",
+    "purpose": "Compare a fine categorical distribution with a declared coarse partition.",
+    "source_frame_id": "three-category-frame",
+    "target_frame_id": "two-category-frame",
+    "comparison_domain": {
+      "state_type": "distribution",
+      "support": { "source_dimension": 3, "target_dimension": 2 },
+      "time_window": { "start": 0, "end": 1 }
+    },
+    "kind": "stochastic_kernel",
+    "directionality": "source_to_target",
+    "transform_spec": {
+      "kernel": [[1, 0], [1, 0], [0, 1]]
+    },
+    "divergence": { "name": "total_variation", "units": "probability" },
+    "tolerance": 1e-12,
+    "translation_warrant": {
+      "status": "warranted",
+      "basis": "The target categories are declared as the partition {source 1 or 2, source 3}."
+    },
+    "semantic_alignment": { "units": "compatible", "temporal": "aligned" },
+    "aperture": { "source": "sufficient", "target": "sufficient" },
+    "uncertainty_propagation": { "method": "probability pushforward through row-stochastic kernel" },
+    "validity_scope": "Normalized categorical distributions on the declared finite supports.",
+    "non_claims": [
+      "The coarse frame has no warranted inverse and cannot recover distinctions erased by the partition."
+    ]
+  },
+  "source_observation": [0.2, 0.3, 0.5],
+  "target_observation": [0.5, 0.5],
+  "expected": { "status": "within_tolerance", "divergence": 0 },
+  "boundary": "Synthetic coarse-graining fixture; contract validation only, not scientific evidence."
+}

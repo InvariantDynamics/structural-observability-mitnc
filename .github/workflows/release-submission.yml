@@ -1,0 +1,137 @@
+# Publish submission package on tag push (v*)
+# Builds PDFs/HTML, bundles, and uploads as release assets
+
+name: Publish submission package
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Pandoc 3.x
+        shell: bash
+        run: |
+          set -euo pipefail
+          PANDOC_VERSION="3.1.11.1"
+          wget -q https://github.com/jgm/pandoc/releases/download/${PANDOC_VERSION}/pandoc-${PANDOC_VERSION}-1-amd64.deb
+          sudo dpkg -i pandoc-${PANDOC_VERSION}-1-amd64.deb
+          pandoc --version
+
+      - name: Install TeX Live dependencies
+        shell: bash
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            texlive-xetex \
+            latexmk \
+            texlive-latex-extra \
+            texlive-science \
+            texlive-fonts-recommended \
+            texlive-fonts-extra \
+            texlive-bibtex-extra
+
+      - name: Build reader documents
+        shell: bash
+        run: |
+          chmod +x tools/build_docs.sh
+          tools/build_docs.sh 2>&1 | tee build_docs.log
+
+      - name: Check build outputs exist
+        shell: bash
+        run: |
+          if [ ! -d build/pdf ]; then
+            echo "Error: build/pdf directory not found."
+            exit 1
+          fi
+          if [ ! -d build/html ]; then
+            echo "Error: build/html directory not found."
+            exit 1
+          fi
+
+      - name: Prepare submission bundle
+        id: bundle
+        env:
+          TAG_NAME: "${{ github.ref_name }}"
+        shell: bash
+        run: |
+          set -euo pipefail
+          TAG="${TAG_NAME}"
+          SUBMISSION_DIR="dist/submission-${TAG}"
+          BUILD_ROOT="build"
+          CANONICAL_SRC="${BUILD_ROOT}/pdf/STRUCTURAL_OBSERVABILITY_CANON.pdf"
+          CANONICAL_TAGGED="${SUBMISSION_DIR}/STRUCTURAL_OBSERVABILITY_CANON_${TAG}.pdf"
+          ARCHIVE_PATH="dist/structural-observability-${TAG}.zip"
+
+          mkdir -p "${SUBMISSION_DIR}/build"
+          cp -r "${BUILD_ROOT}/pdf" "${SUBMISSION_DIR}/build/"
+          cp -r "${BUILD_ROOT}/html" "${SUBMISSION_DIR}/build/"
+
+          if [[ -f "${CANONICAL_SRC}" ]]; then
+            cp "${CANONICAL_SRC}" "${CANONICAL_TAGGED}"
+          else
+            echo "Canonical PDF not found; skipping tagged copy."
+          fi
+
+          pushd "${SUBMISSION_DIR}" >/dev/null
+          MANIFEST="MANIFEST.txt"
+          SHA_FILE="SHA256SUMS.txt"
+          rm -f "${MANIFEST}" "${SHA_FILE}"
+
+          declare -a files=()
+          while IFS= read -r -d '' path; do
+            files+=("${path}")
+          done < <(find . -type f ! -name "MANIFEST.txt" ! -name "SHA256SUMS.txt" -print0 | sort -z)
+
+          for file in "${files[@]}"; do
+            rel="${file#./}"
+            size=$(stat -c%s "${file}")
+            printf '%s %s\n' "${rel}" "${size}" >> "${MANIFEST}"
+          done
+
+          declare -a checksum_targets=("./${MANIFEST}")
+          for file in "${files[@]}"; do
+            checksum_targets+=("${file}")
+          done
+
+          sha256sum "${checksum_targets[@]}" > "${SHA_FILE}"
+          popd >/dev/null
+
+          mkdir -p dist
+          (cd dist && zip -r "$(basename "${ARCHIVE_PATH}")" "submission-${TAG}")
+
+          RELEASE_FILES_LIST="dist/release-files-${TAG}.txt"
+          {
+            echo "${ARCHIVE_PATH}"
+            [[ -f "${CANONICAL_TAGGED}" ]] && echo "${CANONICAL_TAGGED}"
+            echo "${SUBMISSION_DIR}/SHA256SUMS.txt"
+          } > "${RELEASE_FILES_LIST}"
+
+          # Set multiline output for release_files
+          echo "release_files<<EOF" >> "$GITHUB_OUTPUT"
+          cat "${RELEASE_FILES_LIST}" >> "$GITHUB_OUTPUT"
+          echo "EOF" >> "$GITHUB_OUTPUT"
+
+      - name: Publish release assets
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          body: |
+            Built from tag ${{ github.ref_name }}. Includes canonical PDF + per-document PDFs + HTML outputs + checksums.
+          files: ${{ steps.bundle.outputs.release_files }}
+
+      - name: Upload build log on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-docs-log
+          path: build_docs.log

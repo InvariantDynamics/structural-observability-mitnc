@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://invariantdynamics.io/schemas/correspondence-fixture.v0.1.schema.json",
+  "title": "F03 frame correspondence fixture v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "fixture_id",
+    "contract",
+    "source_observation",
+    "target_observation",
+    "expected",
+    "boundary"
+  ],
+  "properties": {
+    "schema_version": { "const": "0.1" },
+    "fixture_id": { "type": "string", "minLength": 1 },
+    "contract": {
+      "$ref": "https://invariantdynamics.io/schemas/correspondence-contract.v0.1.schema.json"
+    },
+    "source_observation": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "number" }
+    },
+    "target_observation": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "number" }
+    },
+    "expected": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "divergence"],
+      "properties": {
+        "status": {
+          "enum": [
+            "incomparable",
+            "insufficient_aperture",
+            "comparable",
+            "within_tolerance",
+            "outside_tolerance"
+          ]
+        },
+        "divergence": { "type": ["number", "null"], "minimum": 0 }
+      }
+    },
+    "boundary": { "type": "string", "minLength": 1 }
+  }
+}

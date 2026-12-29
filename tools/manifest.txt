@@ -1,0 +1,12 @@
+# Canonical corpus manifest for tools/build_docs.sh
+# List Markdown files (one per line) in the order they should appear in the
+# canonical PDF. Paths must be relative to the repository root.
+#
+# Blank lines and lines starting with '#' are ignored.
+# If this file is missing or every path is filtered out, the canonical build is
+# skipped without failing the workflow.
+#
+# Example ordering:
+# framework/models/introduction.md
+# framework/axioms/core-principles.md
+# observability/metrics/overview.md

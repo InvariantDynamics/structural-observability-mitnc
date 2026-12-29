@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://structural-observability.local/schema/reducibility-query.v0.1.json",
+  "title": "ReducibilityQuery",
+  "description": "A fixed query, horizon, tolerance, metric, and evaluation distribution for a reducibility comparison.",
+  "type": "object",
+  "required": [
+    "query_id",
+    "observable",
+    "horizon",
+    "tolerance",
+    "error_metric",
+    "evaluation_distribution_id"
+  ],
+  "properties": {
+    "query_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observable": {
+      "type": "object",
+      "minProperties": 1
+    },
+    "horizon": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "tolerance": {
+      "type": "number",
+      "minimum": 0
+    },
+    "error_metric": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evaluation_distribution_id": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "additionalProperties": false
+}

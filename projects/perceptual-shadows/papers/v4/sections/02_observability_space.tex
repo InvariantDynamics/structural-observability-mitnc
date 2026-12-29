@@ -1,0 +1,13 @@
+\section{Observability as a Navigational Space}
+\label{sec:obs-space}
+
+We model a system as an \emph{observability graph} $G_o = (V,E)$ whose nodes represent services/components and whose edges represent dependency, causality, or observational coupling (as available). Each node $v\in V$ carries a telemetry vector $x_v(t)\in\mathbb{R}^d$ sampled over time.
+
+An observer does not directly navigate $G_o$; they navigate an observer-relative coordinate system induced by an embedding $\Phi_F$ computed under a chosen \emph{frame} $F$ (feature availability, weighting, and coupling assumptions). In this work, a frame specifies:
+\begin{itemize}
+  \item which telemetry dimensions are available (projection / feature suppression),
+  \item how telemetry affinity is blended with graph affinity, and
+  \item the neighborhood definition (e.g., $k$-NN in the embedded coordinates).
+\end{itemize}
+
+We retain the term \emph{Mutual Observability Field (MOF)} to denote the resulting navigational field defined on the embedded points, but we treat it as a discrete construction (embedding + neighborhoods + vector field) rather than a latent smooth manifold.

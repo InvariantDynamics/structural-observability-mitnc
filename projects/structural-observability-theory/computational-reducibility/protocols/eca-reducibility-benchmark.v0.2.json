@@ -1,0 +1,335 @@
+{
+  "schema_version": "so.eca_reducibility_protocol.v0.2",
+  "protocol_id": "eca_reducibility_benchmark_v0_2",
+  "claim_classification": "contract_only_not_measurement_evidence",
+  "scientific_claim_ready": false,
+  "goal": "Calibrate the ECA reducibility harness against a nonconstant positive control and preregistered timing-crossover gate.",
+  "boundary": "Synthetic elementary cellular automata, one fixed ridge algorithm class, exact-state queries, measured single-process wall-clock costs, and positive-control calibration only.",
+  "non_goals": [
+    "prove absolute computational irreducibility",
+    "validate neural geometry or Structural Neural Observability",
+    "infer architecture-independent complexity from host-relative timings",
+    "tune thresholds or workloads after observing primary or replication results",
+    "promote positive-control calibration into a general scientific claim"
+  ],
+  "hypotheses": [
+    {
+      "hypothesis_id": "H_ECA_CAL_1",
+      "statement": "The raw identity frame with a fixed ridge surrogate recovers Rule 204 exact-state queries while matched destructive controls do not."
+    },
+    {
+      "hypothesis_id": "H_ECA_CAL_2",
+      "statement": "The Rule 204 shortcut crosses from nonpositive to positive measured gain as its fixed construction cost is amortized over more queries."
+    },
+    {
+      "hypothesis_id": "H_ECA_CAL_3",
+      "statement": "Rules 0, 30, and 110 do not receive supported atlas entries unless they independently satisfy the same preregistered fidelity, control, replication, and timing gates."
+    }
+  ],
+  "systems": {
+    "family": "elementary_cellular_automata",
+    "rules": [
+      0,
+      30,
+      110,
+      204
+    ],
+    "recognition_library": [
+      0,
+      30,
+      110,
+      204
+    ],
+    "positive_control_rule": 204,
+    "guardrail_rules": [
+      0,
+      30,
+      110
+    ],
+    "out_of_library_rule": 54,
+    "out_of_library_decision": "ABSTAIN",
+    "width": 64,
+    "boundary_condition": "periodic",
+    "instances_per_seed": 128
+  },
+  "queries": [
+    {
+      "query_id": "exact_state_h32",
+      "observable": {
+        "kind": "binary_cell_state",
+        "spatial_scope": "all_cells"
+      },
+      "horizon": 32,
+      "tolerance": 0.05,
+      "error_metric": "cell_error_rate"
+    },
+    {
+      "query_id": "exact_state_h64",
+      "observable": {
+        "kind": "binary_cell_state",
+        "spatial_scope": "all_cells"
+      },
+      "horizon": 64,
+      "tolerance": 0.05,
+      "error_metric": "cell_error_rate"
+    },
+    {
+      "query_id": "exact_state_h128",
+      "observable": {
+        "kind": "binary_cell_state",
+        "spatial_scope": "all_cells"
+      },
+      "horizon": 128,
+      "tolerance": 0.05,
+      "error_metric": "cell_error_rate"
+    }
+  ],
+  "frames": [
+    {
+      "frame_id": "raw_identity",
+      "role": "POSITIVE_CONTROL_CANDIDATE",
+      "transform": "identity"
+    },
+    {
+      "frame_id": "no_geometry_match_candidate",
+      "role": "NO_GEOMETRY_CONTROL",
+      "transform": "seeded_independent_gaussian_features"
+    },
+    {
+      "frame_id": "label_permuted",
+      "role": "DESTRUCTIVE_CONTROL",
+      "transform": "seeded_training_target_permutation"
+    }
+  ],
+  "split_policy": {
+    "assignment_unit": "latent_fixture_instance",
+    "cross_role_overlap_policy": "zero_for_every_seed_namespace_and_latent_instance_id",
+    "roles": [
+      {
+        "role": "METRIC_TRAINING",
+        "latent_instance_id_prefix": "v0_2_metric_training",
+        "allowed_use": "fit_fixed_ridge_surrogate_only",
+        "seeds": {
+          "latent_generation": [
+            51001,
+            51002
+          ],
+          "observation_noise": [
+            51101,
+            51102
+          ],
+          "missingness": [
+            51201,
+            51202
+          ],
+          "control_transform": [
+            51301,
+            51302
+          ]
+        }
+      },
+      {
+        "role": "CALIBRATION",
+        "latent_instance_id_prefix": "v0_2_calibration",
+        "allowed_use": "reserved_and_not_used_for_posthoc_threshold_selection",
+        "seeds": {
+          "latent_generation": [
+            52001,
+            52002
+          ],
+          "observation_noise": [
+            52101,
+            52102
+          ],
+          "missingness": [
+            52201,
+            52202
+          ],
+          "control_transform": [
+            52301,
+            52302
+          ]
+        }
+      },
+      {
+        "role": "PRIMARY_EVALUATION",
+        "latent_instance_id_prefix": "v0_2_primary_evaluation",
+        "allowed_use": "evaluate_once_against_frozen_protocol_only",
+        "seeds": {
+          "latent_generation": [
+            53001,
+            53002
+          ],
+          "observation_noise": [
+            53101,
+            53102
+          ],
+          "missingness": [
+            53201,
+            53202
+          ],
+          "control_transform": [
+            53301,
+            53302
+          ]
+        }
+      },
+      {
+        "role": "REPLICATION",
+        "latent_instance_id_prefix": "v0_2_replication",
+        "allowed_use": "independent_replication_against_same_frozen_protocol_only",
+        "seeds": {
+          "latent_generation": [
+            54001,
+            54002
+          ],
+          "observation_noise": [
+            54101,
+            54102
+          ],
+          "missingness": [
+            54201,
+            54202
+          ],
+          "control_transform": [
+            54301,
+            54302
+          ]
+        }
+      }
+    ]
+  },
+  "seed_namespace_policy": {
+    "namespaces": [
+      "latent_generation",
+      "observation_noise",
+      "missingness",
+      "control_transform"
+    ],
+    "same_configuration_and_seed": "byte_identical_semantic_payload",
+    "different_latent_generation_seed": "semantic_payload_sha256_must_change",
+    "identifier_only_seed_effect": "forbidden"
+  },
+  "observation_policy": {
+    "observation_noise_bit_flip_probability": 0.01,
+    "missingness_probability": 0.01,
+    "missing_value_fill": 0
+  },
+  "surrogate_policy": {
+    "algorithm_class": "closed_form_ridge_v0",
+    "ridge_alpha": 0.1,
+    "intercept": true,
+    "threshold_for_binary_state": 0.5,
+    "parameter_selection": "fixed_in_protocol",
+    "calibration_split_used": false
+  },
+  "control_policy": {
+    "required_controls": [
+      "label_permuted",
+      "no_geometry",
+      "replication_within_tolerance",
+      "timing_interval_positive"
+    ],
+    "expected_decision_usage": "posthoc_gate_comparison_only",
+    "failed_controls": "preserve_and_block_atlas_entry",
+    "comparison_rule": "candidate_error_strictly_less_than_control_error"
+  },
+  "provenance_firewall": {
+    "observer_adapter_allowed_inputs": [
+      "observed_frame"
+    ],
+    "observer_adapter_forbidden_inputs": [
+      "latent_truth",
+      "future_state",
+      "scoring_target",
+      "expected_control_decision"
+    ],
+    "same_latent_and_nuisance_instances_across_frames": true,
+    "scoring_feedback_to_observer_adapter": "forbidden"
+  },
+  "timing_policy": {
+    "clock": "perf_counter",
+    "warmup_runs": 3,
+    "repeat_count": 31,
+    "aggregation": "median",
+    "paired_component_samples": true,
+    "interval_quantiles": [
+      0.025,
+      0.975
+    ],
+    "positive_interval_rule": "lower_quantile_strictly_greater_than_minimum_log_gain",
+    "machine_metadata_fields": [
+      "python_version",
+      "platform_system",
+      "platform_release",
+      "machine",
+      "processor",
+      "numpy_version",
+      "perf_counter_resolution_seconds"
+    ]
+  },
+  "cost_policy": {
+    "unit": "wall_time_seconds",
+    "measurement_method": "measured",
+    "components": [
+      "baseline_execution",
+      "baseline_verification",
+      "frame_construction",
+      "training",
+      "shortcut_inference",
+      "shortcut_verification"
+    ],
+    "training_includes_target_generation": true,
+    "amortization_query_counts": [
+      16,
+      64,
+      256,
+      1024,
+      4096,
+      16384
+    ],
+    "minimum_log_gain": 0.0,
+    "gate_amortization_queries": 16384,
+    "incomparable_operation_counts": "report_separately_as_non_claim_diagnostics"
+  },
+  "positive_control_gate": {
+    "rule": 204,
+    "frame_id": "raw_identity",
+    "ordered_query_ids": [
+      "exact_state_h32",
+      "exact_state_h64",
+      "exact_state_h128"
+    ],
+    "gate_amortization_queries": 16384,
+    "minimum_adjacent_supported_workloads": 2,
+    "guardrail_supported_entries_allowed": 0,
+    "pass_claim": "harness_calibrated_on_synthetic_positive_control_only",
+    "failure_action": "stop_and_diagnose_without_widening_algorithm_class"
+  },
+  "artifact_policy": {
+    "generated_payload_location": "outside_git",
+    "report_destination_state": "absent_or_empty",
+    "raw_latent_or_observed_states_written": false,
+    "raw_timing_component_samples_written": true,
+    "negative_results_preserved": true,
+    "exact_file_set": [
+      "benchmark_report.json",
+      "validation.json",
+      "summary.md",
+      "manifest.json"
+    ]
+  },
+  "neural_geometry_alignment": {
+    "repository": "InvariantDynamics/neural-geometry",
+    "reviewed_branch": "codex/stage2-known-geometry-preregistration",
+    "reviewed_head": "111bcd6fa29afacee262c7c16660f946c1c614ee",
+    "known_geometry_protocol_path": "protocols/measurement_contracts/known_geometry_measurement_protocol_v1.json",
+    "known_geometry_protocol_id": "known_geometry_measurement_protocol_v1",
+    "known_geometry_protocol_canonical_sha256": "e1bcfbca779a8a6461f2b436e93691a8f9b050526e894b7da33047b3f73e1d70",
+    "formal_metric_protocol_path": "protocols/metric_contracts/sno_formal_metrics_v1.json",
+    "formal_metric_protocol_id": "sno_formal_metrics_v1_reference_contract",
+    "formal_metric_protocol_canonical_sha256": "de241a2a32e0799ea6e9555e82d4a607a6e19d2035f7bc82bf88596c4cb5fbe1",
+    "alignment_scope": "governance_semantics_only",
+    "metric_relation": "CRG_is_distinct_from_PS_SO_LGD_OME_and_does_not_validate_them"
+  }
+}

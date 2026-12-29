@@ -1,0 +1,433 @@
+{
+  "schema_version": "so.neural_geometry_reducibility_consumer_binding.v0.1",
+  "binding_id": "pythia410m_layer12_to24_pca64_ridge_v0_1",
+  "binding_status": "frozen_design_execution_blocked",
+  "claim_classification": "consumer_design_contract_not_neural_measurement_or_reducibility_evidence",
+  "scientific_claim_ready": false,
+  "parent_bridge_binding": {
+    "protocol_id": "neural_geometry_reducibility_bridge_v0_1",
+    "protocol_path": "projects/structural-observability-theory/computational-reducibility/protocols/neural-geometry-reducibility-bridge.v0.1.json",
+    "protocol_canonical_sha256": "54a13045aa4338efb8be9914cd93bba8641e321bbedd1bdc51be2727e72004b6",
+    "consumer_repository": "InvariantDynamics/structural-observability",
+    "reviewed_consumer_base_commit": "c8cebbbf229902ba3c805806a8aaa5fc96f4b3aa"
+  },
+  "stage_scope": {
+    "slice_id": "neural_geometry_reducibility_consumer_design_binding",
+    "contract_only": true,
+    "metadata_roster_reconstruction_authorized": true,
+    "roster_and_generator_validation_eligible": true,
+    "prompt_materialization_authorized": false,
+    "model_load_authorized": false,
+    "model_weight_access_authorized": false,
+    "activation_access_authorized": false,
+    "shortcut_training_authorized": false,
+    "calibration_access_authorized": false,
+    "primary_evaluation_authorized": false,
+    "replication_authorized": false,
+    "atlas_admission_authorized": false,
+    "next_artifact": "roster_runner_and_support_conformance"
+  },
+  "producer_contract_binding": {
+    "repository": "InvariantDynamics/neural-geometry",
+    "reviewed_commit": "603b236552482479463f246892e0b538be06afd1",
+    "model_registry_path": "protocols/models/small_causal_lms_v0.json",
+    "model_registry_id": "small_causal_lms_v0",
+    "model_registry_canonical_sha256": "d9bd80ebc2b38b23bdcab6f6e69eeb4b1f9b58a9ecfd7094b37729cb12d00595",
+    "formal_metric_protocol_id": "sno_formal_metrics_v1_reference_contract",
+    "formal_metric_protocol_canonical_sha256": "de241a2a32e0799ea6e9555e82d4a607a6e19d2035f7bc82bf88596c4cb5fbe1",
+    "runtime_dependency_created": false
+  },
+  "expected_model_binding": {
+    "model_key": "pythia410m",
+    "model_id": "EleutherAI/pythia-410m-deduped",
+    "model_revision": "c4fc8d586d62df497f1f9b69d66d3ca419992d3e",
+    "tokenizer_revision": "c4fc8d586d62df497f1f9b69d66d3ca419992d3e",
+    "model_family": "gpt_neox",
+    "config_sha256": "d4c11e84a59c8af4d88446bba53b718f7aef740daa070ded08fd6a9a3aca4fc6",
+    "config_metadata_only_read": true,
+    "hidden_state_tensor_count": 25,
+    "hidden_width": 1024,
+    "transformer_block_count": 24,
+    "tokenizer_class": "GPTNeoXTokenizer",
+    "maximum_sequence_length": 64,
+    "evaluation_mode": true,
+    "gradient_tracking": false,
+    "dropout_policy": "disabled_by_eval_mode",
+    "dtype": "float32",
+    "device_class": "cpu",
+    "backend": "pytorch_eager",
+    "batch_size": 1,
+    "use_cache": false,
+    "deterministic_algorithms_required": true,
+    "snapshot_byte_attestation": {
+      "status": "required_unbound_execution_blocker",
+      "required_attestation_id": "pythia410m_snapshot_byte_attestation_for_ngcr_v0_1",
+      "attestation_canonical_sha256": null,
+      "weight_digest_claim_authorized": false
+    }
+  },
+  "continuation_boundary": {
+    "hidden_state_index_convention": "index_0_embedding_then_index_k_after_k_blocks_with_final_index_24_after_final_layer_norm",
+    "source_layer_index": 12,
+    "target_layer_index": 24,
+    "source_hook_semantics": "complete_sequence_state_after_block_11_before_block_12",
+    "target_hook_semantics": "complete_sequence_state_after_block_23_and_final_layer_norm",
+    "replay_block_start_inclusive": 12,
+    "replay_block_end_exclusive": 24,
+    "final_layer_norm_included": true,
+    "baseline_private_state": [
+      "complete_source_layer_sequence_state",
+      "attention_mask",
+      "position_ids",
+      "causal_mask_or_deterministic_reconstruction_inputs"
+    ],
+    "observer_visible_state": [
+      "source_layer_final_nonpadding_token_activation",
+      "frozen_token_position_metadata",
+      "frozen_frame_parameters"
+    ],
+    "padding_policy": "right_padding_only",
+    "position_id_policy": "deterministic_from_attention_mask_zero_based_nonpadding_positions",
+    "final_token_rule": "attention_mask_sum_minus_one_per_example",
+    "direct_replay_state_max_absolute_error_tolerance": 0.0001,
+    "baseline_private_state_available_to_shortcut": false,
+    "target_available_to_shortcut_or_frame_fit": false
+  },
+  "query_binding": {
+    "query_id": "predict_pythia410m_layer24_final_token_residual_from_layer12_final_token_frame_v0_1",
+    "query_family": "predict_final_layer_final_token_residual_vector",
+    "evaluation_distribution_id": "ngcr_synthetic_balanced_four_domain_v0_1",
+    "horizon_blocks": 12,
+    "target_vector_dimension": 1024,
+    "target_coordinate_order": "gpt_neox_hidden_dimension_index_0_through_1023",
+    "target_vector_unit": "float32_post_final_layer_norm_residual_coordinate",
+    "error_metric": "per_example_relative_l2_error",
+    "error_formula": "l2(prediction-target)/max(l2(target),1e-12)",
+    "zero_denominator_policy": "floor_at_1e-12",
+    "group_aggregation": "macro_mean_of_group_mean_per_example_relative_l2_error",
+    "tail_aggregation": "pooled_example_relative_l2_error_quantile_0_95",
+    "claim_thresholds": {
+      "maximum_macro_mean_relative_l2_error": 0.15,
+      "maximum_pooled_q95_relative_l2_error": 0.3,
+      "minimum_coverage": 1.0
+    },
+    "claim_threshold_calibration": "forbidden",
+    "abstention_policy": "no_abstention_full_coverage_required",
+    "nonfinite_value_policy": "fail_closed"
+  },
+  "observer_frame_binding": {
+    "frame_id": "training_only_standardized_pca64_v0_1",
+    "frame_class": "deterministic_standardize_then_pca",
+    "input_dimension": 1024,
+    "output_dimension": 64,
+    "hidden_dimension_count": 960,
+    "fit_support": "FRAME_FIT_only",
+    "fit_objective": "top_64_right_singular_vectors_of_centered_standardized_source_activations",
+    "standardization_policy": "coordinate_mean_and_population_std_from_FRAME_FIT_with_1e-12_floor",
+    "svd_dtype": "float64",
+    "component_order": "descending_singular_value",
+    "component_sign_rule": "largest_absolute_loading_is_positive_with_lowest_coordinate_index_tie_break",
+    "frame_seed_namespace": "ngcr_v0_1_frame_seed",
+    "frame_seed": 64001,
+    "projection_surface": "source_layer_12_final_nonpadding_token_residual_vector",
+    "collapsed_dimensions": "orthogonal_complement_of_rank_64_training_fit_subspace",
+    "frame_parameters_locked_before_calibration": true,
+    "geometry_scores_available_to_fit_or_selection": false
+  },
+  "candidate_algorithm_binding": {
+    "candidate_id": "pca64_multioutput_affine_ridge_v0_1",
+    "algorithm_class": "deterministic_multioutput_affine_ridge",
+    "algorithm_class_count": 1,
+    "input_dimension": 64,
+    "output_dimension": 1024,
+    "trainable_parameter_count": 66560,
+    "fit_support": "SHORTCUT_FIT_only",
+    "selection_support": "CALIBRATION_only",
+    "training_objective": "mean_squared_error_plus_lambda_times_squared_weight_frobenius_norm_with_unpenalized_intercept",
+    "ridge_lambda_grid": [
+      0.000001,
+      0.00001,
+      0.0001,
+      0.001,
+      0.01,
+      0.1,
+      1.0,
+      10.0,
+      100.0
+    ],
+    "selection_objective": "minimum_calibration_macro_mean_relative_l2_error",
+    "tie_break_rule": "largest_lambda_then_lexicographic_candidate_id",
+    "fit_seed_namespace": "ngcr_v0_1_shortcut_fit_seed",
+    "fit_seed": 65001,
+    "post_calibration_refit": false,
+    "primary_or_replication_feedback": "forbidden"
+  },
+  "metadata_roster_binding": {
+    "roster_algorithm": "enumerate_group_indices_000_through_099_with_frozen_role_ranges_domain_cycle_unique_templates_and_seed_offsets",
+    "group_id_format": "ngcr_v0_1_group_{index:03d}",
+    "group_count": 100,
+    "examples_per_group": 16,
+    "expected_prompt_count": 1600,
+    "domain_cycle": [
+      "weekday_offset",
+      "month_offset",
+      "letter_offset",
+      "modular_integer"
+    ],
+    "role_ranges": [
+      {
+        "role": "METRIC_TRAINING",
+        "lower_inclusive": 0,
+        "upper_exclusive": 60
+      },
+      {
+        "role": "CALIBRATION",
+        "lower_inclusive": 60,
+        "upper_exclusive": 75
+      },
+      {
+        "role": "PRIMARY_EVALUATION",
+        "lower_inclusive": 75,
+        "upper_exclusive": 90
+      },
+      {
+        "role": "REPLICATION",
+        "lower_inclusive": 90,
+        "upper_exclusive": 100
+      }
+    ],
+    "training_subpartition_ranges": [
+      {
+        "subpartition": "FRAME_FIT",
+        "lower_inclusive": 0,
+        "upper_exclusive": 30,
+        "canonical_sha256": "b3ae6cb6c3690d55adaa0b1fda02b9096cfae28d33c70e6a162251225669f106"
+      },
+      {
+        "subpartition": "SHORTCUT_FIT",
+        "lower_inclusive": 30,
+        "upper_exclusive": 50,
+        "canonical_sha256": "11fc1fb5d2fd9b29e9f50974934efc29b428ac88ea64e91324451ca7bb3a35f8"
+      },
+      {
+        "subpartition": "METRIC_SCALE_FIT",
+        "lower_inclusive": 50,
+        "upper_exclusive": 60,
+        "canonical_sha256": "39ba28f9d038c1c8f9781865d1d597be2e8047d8f932d56fd455a4e5d72b918c"
+      }
+    ],
+    "template_id_format": "ngcr_v0_1_{role_lower}_template_{index:03d}",
+    "matched_condition_set_id_format": "ngcr_v0_1_matched_{index:03d}",
+    "semantic_seed_offset": 880000,
+    "template_seed_offset": 990000,
+    "control_seed_offset": 770000,
+    "ordered_roster_canonical_sha256": "4a44429878b33a35325856eeeb2d0628455189ad1d37a3ca96e77ba3a4b98251",
+    "assignment_canonical_sha256": "242dd2dc99a6bc052cb19a9fbcfe99ca4c69c7d0c4a0d97c227c356f62065630",
+    "template_roster_canonical_sha256": "1f5b3ba181ec71b0e437b155a011ee4e4a8a2115b7aec940ead148dd61747a09",
+    "seed_roster_canonical_sha256": "d5d3ee4f425cad9c4363c3d8b5f71a6b994ae8206f1bb6c76a1ce2bcfe87dda6",
+    "role_canonical_sha256": {
+      "METRIC_TRAINING": "d71b15acef69224af544d104f933b6690d2e61e06e9c06dfb06eb69408498c56",
+      "CALIBRATION": "60527e4e20e64969c2f21499af4bd3a62ce7aea453ab7af5c64b2bac8af9553f",
+      "PRIMARY_EVALUATION": "a5084655066820ce1093d703d7a4d105a9bce52e1508849ba452f6b12d6250bc",
+      "REPLICATION": "45aa6f145d9fcd38a2064f20259d3cf375aa7655c75f2bffe2b383da45b3274d"
+    },
+    "cross_role_prompt_overlap": "must_equal_zero_after_materialization",
+    "cross_role_template_overlap": "zero_by_construction",
+    "cross_role_group_overlap": "zero_by_construction",
+    "cross_role_seed_overlap": "zero_by_construction",
+    "matched_conditions_remain_with_group": true,
+    "prompt_text_or_token_ids_in_binding": false,
+    "prior_consumed_role_disposition": {
+      "status": "required_unbound_execution_blocker",
+      "required_artifact_id": "ngcr_v0_1_prior_consumed_role_disposition",
+      "artifact_canonical_sha256": null,
+      "self_attestation_sufficient": false
+    }
+  },
+  "formal_metric_support_binding": {
+    "intrinsic_object": "source_layer_12_final_token_residual_vector_in_1024d",
+    "frame_object": "standardized_pca64_projection_of_the_same_source_vector",
+    "intrinsic_distance": "euclidean_l2_in_raw_float64_source_coordinates",
+    "frame_distance": "euclidean_l2_in_float64_pca64_coordinates",
+    "distance_pair_support": "all_unordered_within_group_pairs_uniformly_weighted_and_never_crossing_group_or_role",
+    "scale_fit_support": "METRIC_SCALE_FIT_only_disjoint_from_every_evaluation_role",
+    "scale_policy": "formal_v1_disjoint_least_squares_alpha",
+    "evaluation_supports": [
+      "CALIBRATION",
+      "PRIMARY_EVALUATION",
+      "REPLICATION"
+    ],
+    "PSE_v1_status": "required_after_support_conformance",
+    "PS_v1_status": "required_after_support_conformance",
+    "LGD_v1": {
+      "status": "required_after_support_conformance",
+      "local_radius_rule": "quantile_0_10_of_positive_intrinsic_distances_on_METRIC_SCALE_FIT",
+      "zero_distance_pairs_included": true
+    },
+    "SO_v1": {
+      "status": "required_but_topology_result_unbound_execution_blocker",
+      "coverage_declared_mass": "all_frozen_examples_in_each_separately_evaluated_role",
+      "coverage_observed_mass": "finite_valid_records_with_exact_membership_in_that_same_role",
+      "stability_frame_set": [
+        "training_only_standardized_pca64_v0_1",
+        "training_only_standardized_pca64_bootstrap_seed_64002",
+        "training_only_standardized_pca64_bootstrap_seed_64003"
+      ],
+      "topology_adapter_id": "knn10_component_and_edge_preservation_v0_1",
+      "topology_adapter_rule": "binary_pass_requires_equal_connected_component_count_and_mean_per_node_neighbor_jaccard_at_least_0_80",
+      "topology_result_id": null,
+      "topology_result_canonical_sha256": null
+    },
+    "LGDisc_v1_status": "deferred_no_multiple_oriented_guidance_source_contract",
+    "OME_status": "deferred_unbound_no_formal_v1_contract",
+    "formal_metric_values_are_shortcut_gate_thresholds": false,
+    "formal_metric_validity_claim_authorized": false
+  },
+  "baseline_and_control_binding": {
+    "direct_replay_instrument_check": "full_layer12_sequence_replay_through_blocks_12_to_23_and_final_layer_norm_matches_frozen_full_forward_layer24_state_with_max_absolute_error_at_most_0_0001",
+    "predictive_baselines": [
+      {
+        "baseline_id": "training_target_mean_v0_1",
+        "fit_support": "SHORTCUT_FIT_only",
+        "expected_decision": "report_only_not_geometry_attribution"
+      },
+      {
+        "baseline_id": "fixed_raw_coordinate_subset64_affine_ridge_v0_1",
+        "fit_support": "SHORTCUT_FIT_only",
+        "feature_dimension": 64,
+        "trainable_parameter_count": 66560,
+        "training_budget": "identical_ridge_grid_and_solver",
+        "inference_cost_ceiling": "no_greater_than_candidate_affine_inference_flops",
+        "coordinate_selection": "first_64_indices_of_sha256_ranked_0_through_1023_with_seed_66001",
+        "expected_decision": "success_allows_neural_shortcut_but_blocks_geometry_specific_attribution"
+      }
+    ],
+    "negative_controls": [
+      {
+        "control_id": "shuffled_training_targets_v0_1",
+        "transform": "permute_target_rows_independently_within_SHORTCUT_FIT_groups",
+        "seed": 67001,
+        "predictor_access_to_transform_seed": false,
+        "capacity_policy": "identical_to_candidate",
+        "expected_decision": "must_fail_fidelity_gate"
+      },
+      {
+        "control_id": "per_example_coordinate_permutation_v0_1",
+        "transform": "unique_seeded_per_example_source_coordinate_permutation_before_frame_application",
+        "seed_namespace": "ngcr_v0_1_hidden_coordinate_permutation",
+        "predictor_access_to_transform_seed": false,
+        "capacity_policy": "identical_to_candidate",
+        "expected_decision": "must_fail_fidelity_gate"
+      },
+      {
+        "control_id": "independent_gaussian_no_geometry_64d_v0_1",
+        "transform": "independent_standard_normal_64d_features_per_example",
+        "seed": 68001,
+        "predictor_access_to_transform_seed": false,
+        "capacity_policy": "identical_to_candidate",
+        "expected_decision": "must_fail_fidelity_gate"
+      }
+    ],
+    "geometry_attribution_gate": {
+      "candidate_minus_raw_error_maximum": -0.02,
+      "paired_interval_rule": "lower_0_025_quantile_of_group_bootstrap_raw_error_minus_candidate_error_must_exceed_zero",
+      "capacity_match_required": true,
+      "separate_from_shortcut_admission": true
+    },
+    "failed_control_action": "preserve_failure_and_block_atlas_entry"
+  },
+  "cost_binding": {
+    "conditional_boundary": "shared_complete_layer12_sequence_state",
+    "primary_cost_unit": "wall_time_seconds",
+    "required_profiles": [
+      "cold_start_fully_burdened",
+      "warm_recurring"
+    ],
+    "primary_profile": "warm_recurring",
+    "amortization_query_count": 10000,
+    "required_components": [
+      "baseline_execution",
+      "baseline_verification",
+      "frame_construction",
+      "shortcut_training",
+      "shortcut_inference",
+      "shortcut_verification"
+    ],
+    "upstream_source_state_generation": "excluded_equally_from_conditional_profile_and_reported_separately_if_end_to_end_profile_is_added",
+    "timer": "time_perf_counter_ns",
+    "device_synchronization": "not_applicable_cpu",
+    "process_count": 1,
+    "torch_thread_count": 1,
+    "warm_cache_policy": "one_complete_untimed_baseline_and_shortcut_pass_before_timing_warmups",
+    "paired_timing_order": "alternating_with_seeded_first_member",
+    "timing_order_seed": 69001,
+    "minimum_warmups": 5,
+    "minimum_paired_repeats": 51,
+    "cross_unit_scalarization": "forbidden",
+    "minimum_crg": 0.0,
+    "positive_lower_paired_crg_interval_required": true,
+    "hidden_or_unreported_amortization": "forbidden"
+  },
+  "analysis_binding": {
+    "confirmatory_endpoint_count": 1,
+    "primary_endpoint": "warm_recurring_wall_time_CRG_after_fidelity_coverage_replay_and_control_gates",
+    "claim_thresholds_locked_before_any_access": true,
+    "calibration_may_select": "one_ridge_lambda_from_frozen_grid_only",
+    "calibration_may_not_select": [
+      "query",
+      "layer_pair",
+      "frame_class",
+      "algorithm_class",
+      "claim_threshold",
+      "cost_unit",
+      "amortization_query_count",
+      "control_expected_decision"
+    ],
+    "independent_resampling_unit": "leakage_group",
+    "interval_method": "paired_percentile_bootstrap",
+    "interval_quantiles": [
+      0.025,
+      0.975
+    ],
+    "bootstrap_resamples": 10000,
+    "bootstrap_seed": 70001,
+    "multiplicity_policy": "none_single_query_single_layer_pair_single_primary_cost_unit",
+    "primary_and_replication_pass_independently": true,
+    "primary_replication_pooling": "forbidden",
+    "replication_open_before_passing_primary": false,
+    "tie_or_nonfinite_decision": "fail_closed",
+    "negative_interpretation": "tested_candidate_failed_within_declared_scope_not_computational_irreducibility"
+  },
+  "execution_blockers": {
+    "all_must_be_resolved_in_hash_bound_successor_artifacts": true,
+    "blockers": [
+      "model_snapshot_byte_attestation_unbound",
+      "prior_consumed_role_disposition_unbound",
+      "prompt_roster_and_generator_conformance_absent",
+      "formal_metric_support_and_topology_attestation_absent",
+      "consumer_runner_implementation_absent",
+      "precalibration_analysis_spec_absent"
+    ],
+    "consumer_runner_contract": {
+      "required_runner_id": "ngcr_pythia410m_pca64_ridge_runner_v0_1",
+      "required_producer_repository": "InvariantDynamics/neural-geometry",
+      "reviewed_implementation_commit": null,
+      "implementation_source_sha256": null,
+      "status": "required_unbound_execution_blocker"
+    },
+    "model_or_measurement_execution_authorized": false,
+    "scientific_claim_ready": false
+  },
+  "artifact_and_ontology_policy": {
+    "generated_payload_location": "outside_git_absent_or_empty_destination",
+    "raw_activations_logits_prompts_token_ids_or_model_outputs_in_git": false,
+    "negative_results_preserved": true,
+    "binding_contains_measurement_results": false,
+    "classification": "proposed_methodological_consumer_binding_not_ontological_framework",
+    "system_and_observer_bounded": true,
+    "observation_relational_and_non_global": true,
+    "projection_surface_and_hidden_dimensions_declared": true,
+    "frame_is_not_the_system": true,
+    "navigation_intervention_mechanism_transfer_scaling_or_safety_claims": "not_invoked"
+  }
+}

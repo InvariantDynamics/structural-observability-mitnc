@@ -1,0 +1,21 @@
+{
+  "artifact": "ps3-constructed-guidance-adapter-rehearsal-reference-v0.1",
+  "adapter_version": "v4.4.6-ps3-constructed-guidance-adapter",
+  "raw_file_sha256": {
+    "rehearsal-report.json": "4b3d3f2a1197f9fd1d7bbb90a12603fa3b920d98b4e1e4bccb1dc5b09d553f24",
+    "rehearsal-rows.json": "5aefa5caa1b24257d20b9d5f0bffe37d3dff5bb37621a738a4e627c6d542e26a"
+  },
+  "expected_report": {
+    "status": "PASSED_NON_HELDOUT_ADAPTER_REHEARSAL",
+    "scientific_result_emitted": false,
+    "rehearsal_base_seed": 303,
+    "row_count": 32,
+    "adapter_contract_passed": true,
+    "scientific_effect_computed": false,
+    "seed_505_accessed": false,
+    "seed_606_accessed": false,
+    "new_heldout_seed_selected": false,
+    "new_heldout_contract_locked": false
+  },
+  "claim_boundary": "Reference verifies a non-held-out adapter rehearsal only; it is not a PS-3 scientific result or execution authorization."
+}

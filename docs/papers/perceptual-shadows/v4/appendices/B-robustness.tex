@@ -1,0 +1,16 @@
+\section{Robustness Checks}
+\label{app:robustness}
+
+This appendix addresses validity critiques that could otherwise dismiss perceptual shadow as an artifact.
+
+\subsection{Alpha sweep (``magic ratio'')}
+We sweep $\alpha\in[0,1]$ in the affinity blend $S(\alpha)=\alpha S_{\text{tel}} + (1-\alpha)A$ and record (i) field inconsistency summaries and (ii) geometric separability (silhouette impacted vs non-impacted) for the incident slice.
+
+\subsection{Seed sweep (UMAP stochasticity)}
+We repeat the shadowed-incident embedding for many random seeds and measure neighborhood persistence (mean $k$NN Jaccard overlap) relative to a canonical seed, along with the distribution of field inconsistency summaries.
+
+\subsection{Deterministic spectral cross-check}
+We compute a Laplacian eigenmaps embedding from the blended affinity and re-evaluate the shadowed-incident vector field and summaries. Persistence under this deterministic embedding strengthens the claim that the phenomenon is not a UMAP quirk.
+
+\medskip
+All robustness outputs are saved as JSON artifacts in the experiment run directory.

@@ -1,0 +1,10 @@
+\section{Implications for Scientific and Sociotechnical Modeling}
+
+Scientific models are projection devices. They compress a high-dimensional process into a tractable representation. This is unavoidable, but it is not epistemically neutral. Dashboard metrics, KPIs, and reduced-order models often produce an illusion of control by suppressing the very dimensions that later dominate failure modes \citep{tufte2001}.
+
+The MOF perspective reframes model evaluation. The question is not merely predictive error; it is projection geometry. Two models can have similar error within a narrow regime while differing dramatically in how they deform structure. Information geometry provides tools to describe this: divergence functions (e.g., KL divergence), Fisher information metrics, and curvature of statistical manifolds measure mismatch between model class and data-generating process \citep{kullback1951,amari2000,amari2016,rao1945}.
+
+For control and operations, this interacts with observability and identifiability: if your sensing and logging induces a metric that collapses key degrees of freedom, your control policy may optimize a shadow. This is a structural trap. The curvature norm \(N(t)\) is proposed as a practical diagnostic: rising curvature signals that projections are becoming misaligned with the system's evolving observability topology.
+This should be read as a proxy for projection-induced inconsistency rather than intrinsic randomness; curvature summarizes holonomy and geodesic deviation in the induced representational geometry \citep{lee2018,petersen2006}. For discrete observability graphs, analogous diagnostics can be defined using graph-curvature notions such as Ollivier--Ricci or Forman curvature \citep{ollivier2009,forman2003}.
+
+A pragmatic implication is to treat model redesign as coordinate-chart revision: expand measurement dimensionality, alter ontology, or change aggregation so as to reduce curvature blow-ups.

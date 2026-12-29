@@ -1,0 +1,301 @@
+{
+  "schema_version": "so.neural_geometry_reducibility_bridge_protocol.v0.1",
+  "protocol_id": "neural_geometry_reducibility_bridge_v0_1",
+  "claim_classification": "contract_only_not_neural_measurement_or_reducibility_evidence",
+  "scientific_claim_ready": false,
+  "stage_scope": {
+    "slice_id": "neural_geometry_reducibility_bridge_preregistration",
+    "contract_only": true,
+    "next_artifact": "consumer_binding",
+    "model_load_authorized": false,
+    "activation_access_authorized": false,
+    "shortcut_training_authorized": false,
+    "calibration_access_authorized": false,
+    "primary_evaluation_authorized": false,
+    "replication_authorized": false,
+    "atlas_admission_authorized": false
+  },
+  "goal": "Preregister how a future neural observer-frame shortcut trial must bind Structural Observability CRG semantics to Neural Geometry metric and governance contracts without treating either contract as evidence for the other.",
+  "boundary": "This protocol defines a payload-free cross-repository measurement interface. A separately reviewed consumer binding must freeze one model snapshot, source and target layers, token position, query vector, observer frame, candidate algorithm, dataset roster, split assignments, thresholds, cost profiles, and execution implementation before any model or activation access.",
+  "non_goals": [
+    "no model load, inference, activation access, shortcut fitting, calibration, primary evaluation, or replication",
+    "no runtime dependency between structural-observability and neural-geometry",
+    "no redefinition or validation of PSE_v1, PS_v1, SO_v1, LGD_v1, LGDisc_v1, or OME",
+    "no causal claim that geometry produces computational reducibility",
+    "no global model, layer, architecture, or system reducibility classification",
+    "no navigation, intervention, steering, safety, mechanism, transfer, scaling, resonance, or allometry claim"
+  ],
+  "source_bindings": {
+    "structural_observability": {
+      "reviewed_base_commit": "2fa9981092d19f9f850c5d12810b36c69523696a",
+      "formal_contract_path": "projects/structural-observability-theory/computational-reducibility/formal-spec.md",
+      "formal_contract_file_sha256": "f50fbafb2022a9cdafefd8decb26a42ecc2c291a3ca83648272249b395565ec9",
+      "canonical_decision_path": "meta/decisions/2026-08-computational-reducibility-canonical-promotion.md",
+      "canonical_decision_file_sha256": "2faaf9fb7ab690f1fee75feb1410781890f8fe0257f02705a52c35c0cd9a7512"
+    },
+    "neural_geometry": {
+      "reviewed_commit": "603b236552482479463f246892e0b538be06afd1",
+      "formal_metric_protocol_id": "sno_formal_metrics_v1_reference_contract",
+      "formal_metric_protocol_canonical_sha256": "de241a2a32e0799ea6e9555e82d4a607a6e19d2035f7bc82bf88596c4cb5fbe1",
+      "known_geometry_protocol_id": "known_geometry_measurement_protocol_v1",
+      "known_geometry_protocol_canonical_sha256": "e1bcfbca779a8a6461f2b436e93691a8f9b050526e894b7da33047b3f73e1d70",
+      "alignment_scope": "metric_semantics_governance_and_provenance_only",
+      "runtime_dependency": false
+    }
+  },
+  "hypotheses": [
+    {
+      "hypothesis_id": "H_NG_CR_1",
+      "kind": "confirmatory_shortcut",
+      "statement": "For the future consumer-bound system, frame, query, distribution, candidate algorithm, and primary cost unit, the candidate will meet the frozen fidelity and coverage gates and have positive CRG independently on primary evaluation and replication."
+    },
+    {
+      "hypothesis_id": "H_NG_CR_2",
+      "kind": "descriptive_geometry_context",
+      "statement": "Valid formal-v1 Neural Geometry metrics will be co-reported as frame descriptors and will not be substituted for CRG or used as evidence that a shortcut exists."
+    },
+    {
+      "hypothesis_id": "H_NG_CR_3",
+      "kind": "conditional_geometry_attribution",
+      "statement": "Any future claim that geometry exposes the shortcut requires a frozen advantage test against capacity-matched raw-coordinate and randomized-frame comparators in addition to the H_NG_CR_1 gate."
+    }
+  ],
+  "measured_object": {
+    "system": "frozen_deterministic_transformer_continuation_from_complete_source_layer_sequence_state",
+    "state": "complete_source_layer_residual_stream_sequence_with_one_frozen_final_nonpadding_token_selection_rule",
+    "observer": "bounded_frame_adapter_receiving_only_the_declared_source_layer_final_token_activation_and_frozen_metadata",
+    "query_family": "predict_final_layer_final_token_residual_vector",
+    "horizon": "final_layer_index_minus_source_layer_index",
+    "evaluation_unit": "leakage_group_not_prompt_row",
+    "system_snapshot_identity_required": true,
+    "source_and_target_layer_identity_required": true,
+    "token_selection_rule_required": true,
+    "query_vector_order_and_units_required": true
+  },
+  "query_contract": {
+    "baseline_and_shortcut_same_query": true,
+    "baseline_and_shortcut_same_evaluation_cases": true,
+    "baseline_and_shortcut_same_error_metric": true,
+    "baseline_and_shortcut_same_tolerance": true,
+    "baseline_and_shortcut_same_coverage_rule": true,
+    "baseline_target": "final_layer_final_token_residual_vector_from_direct_continuation_of_the_complete_source_sequence_state",
+    "shortcut_target": "prediction_of_the_identical_final_layer_final_token_residual_vector",
+    "consumer_binding_must_freeze": [
+      "query_id",
+      "source_layer_id",
+      "target_layer_or_output_id",
+      "token_selection_rule",
+      "residual_vector_dimension",
+      "residual_vector_coordinate_order",
+      "residual_vector_unit",
+      "error_metric",
+      "tolerance",
+      "minimum_coverage"
+    ],
+    "query_change_after_training_access": "forbidden"
+  },
+  "observer_frame_contract": {
+    "allowed_inputs": [
+      "source_layer_final_token_activation",
+      "frozen_token_position_metadata",
+      "frozen_frame_parameters"
+    ],
+    "forbidden_inputs": [
+      "target_layer_activation",
+      "downstream_logits_or_outputs",
+      "scoring_target",
+      "split_role",
+      "expected_control_decision",
+      "primary_or_replication_metrics"
+    ],
+    "frame_fit_support": "METRIC_TRAINING_only",
+    "frame_parameters_locked_before_calibration": true,
+    "projection_surface_and_hidden_dimensions_required": true,
+    "frame_is_not_the_system": true
+  },
+  "shortcut_contract": {
+    "one_candidate_algorithm_class_per_consumer_binding": true,
+    "candidate_algorithm_and_hyperparameter_grid_frozen_before_training_access": true,
+    "fit_support": "METRIC_TRAINING_only",
+    "selection_support": "CALIBRATION_only",
+    "refit_after_calibration": false,
+    "primary_or_replication_feedback": "forbidden",
+    "posthoc_algorithm_class_expansion": "new_protocol_required"
+  },
+  "baseline_and_comparator_contract": {
+    "cost_baseline": "full_direct_continuation_from_the_same_source_state_to_the_same_query",
+    "instrument_check": "direct_replay_must_match_the_frozen_model_continuation_before_cost_comparison",
+    "required_predictive_baselines": [
+      "training_target_mean",
+      "capacity_matched_raw_coordinate_surrogate"
+    ],
+    "required_negative_controls": [
+      "shuffled_training_targets",
+      "per_example_coordinate_permutation",
+      "independent_gaussian_no_geometry_same_dimension_and_capacity"
+    ],
+    "geometry_attribution_comparator": "capacity_matched_raw_coordinate_and_randomized_frame_surrogates",
+    "failed_negative_control_action": "preserve_failure_and_block_atlas_entry",
+    "raw_coordinate_success_interpretation": "possible_neural_shortcut_without_geometry_specific_attribution"
+  },
+  "metric_crosswalk": {
+    "crg": {
+      "owner": "structural_observability",
+      "semantics": "log_baseline_cost_per_query_over_shortcut_cost_per_query_after_fidelity_and_comparability_gates",
+      "not_a_geometry_metric": true
+    },
+    "required_neural_geometry_context": [
+      "PSE_v1",
+      "PS_v1",
+      "SO_v1",
+      "LGD_v1"
+    ],
+    "optional_neural_geometry_context": [
+      "LGDisc_v1"
+    ],
+    "formal_metric_directions": {
+      "PSE_v1": "lower_is_better",
+      "PS_v1": "higher_is_better",
+      "SO_v1": "higher_is_better",
+      "LGD_v1": "lower_is_better",
+      "LGDisc_v1": "lower_is_better"
+    },
+    "formal_metric_protocol": "sno_formal_metrics_v1_reference_contract",
+    "metric_values_must_validate_under_formal_v1": true,
+    "formal_metric_validity_claim_authorized": false,
+    "metric_thresholds_for_shortcut_admission": "none",
+    "metric_relation": "co_reported_descriptors_not_proxies_causes_or_substitutes_for_CRG",
+    "OME_status": "deferred_unbound_no_formal_v1_contract"
+  },
+  "split_contract": {
+    "roles": [
+      "METRIC_TRAINING",
+      "CALIBRATION",
+      "PRIMARY_EVALUATION",
+      "REPLICATION"
+    ],
+    "assignment_unit": "leakage_group",
+    "metric_training_subpartitions": [
+      "FRAME_FIT",
+      "SHORTCUT_FIT",
+      "METRIC_SCALE_FIT"
+    ],
+    "subpartition_overlap": "zero",
+    "cross_role_prompt_overlap": "zero",
+    "cross_role_template_overlap": "zero",
+    "cross_role_group_overlap": "zero",
+    "cross_role_seed_overlap": "zero",
+    "matched_conditions_remain_with_group": true,
+    "primary_and_replication_reported_separately": true,
+    "primary_replication_pooling": "forbidden",
+    "consumer_binding_must_freeze_group_roster_and_assignment_hashes": true,
+    "consumer_binding_must_attest_no_reuse_of_prior_consumed_roles": true
+  },
+  "leakage_firewall": {
+    "normalization_fit": "METRIC_TRAINING_only",
+    "frame_fit": "METRIC_TRAINING_only",
+    "shortcut_fit": "METRIC_TRAINING_only",
+    "hyperparameter_and_threshold_selection": "CALIBRATION_only",
+    "target_available_to_observer_or_frame_builder": false,
+    "geometry_scores_available_to_candidate_fit_or_selection": false,
+    "evaluation_rows_available_during_fit": false,
+    "calibration_feedback_after_lock": "forbidden",
+    "primary_feedback_into_upstream_artifacts": "forbidden",
+    "replication_feedback_into_upstream_artifacts": "forbidden",
+    "replication_open_before_passing_primary": false,
+    "past_G4_or_other_consumed_measurements_can_satisfy_new_primary_or_replication": false
+  },
+  "cost_policy": {
+    "conditional_query_boundary": "costs_begin_at_the_shared_source_layer_state",
+    "upstream_source_state_generation": "common_cost_excluded_from_conditional_CRG_or_included_equally_in_a_separate_end_to_end_profile",
+    "required_cost_components": [
+      "baseline_execution",
+      "baseline_verification",
+      "frame_construction",
+      "shortcut_training",
+      "shortcut_inference",
+      "shortcut_verification"
+    ],
+    "required_profiles": [
+      "cold_start_fully_burdened",
+      "warm_recurring"
+    ],
+    "amortization_query_count_frozen_in_consumer_binding": true,
+    "cost_units_are_separate_trials": true,
+    "cross_unit_scalarization": "forbidden",
+    "allowed_cost_units": [
+      "wall_time_seconds",
+      "cpu_seconds",
+      "flop_estimate",
+      "joules"
+    ],
+    "primary_cost_unit_must_be_frozen_in_consumer_binding": true,
+    "paired_timing_order": "alternating",
+    "minimum_warmups": 5,
+    "minimum_paired_repeats": 51,
+    "architecture_independent_complexity_claim": "forbidden"
+  },
+  "analysis_policy": {
+    "analysis_spec_required_before_calibration_access": true,
+    "calibration_lock_required_before_primary_access": true,
+    "passing_primary_required_before_replication_access": true,
+    "independent_resampling_unit": "leakage_group",
+    "prompt_row_resampling": "forbidden",
+    "multiplicity_policy_required_for_multiple_queries_layers_or_cost_units": true,
+    "all_prespecified_queries_and_failures_reported": true,
+    "tie_break_and_abstention_rules_required": true,
+    "no_observed_shortcut_interpretation": "tested_candidate_failed_within_declared_scope_not_computational_irreducibility"
+  },
+  "admission_gate": {
+    "gate_id": "neural_geometry_reducibility_bridge_v0_1_gate",
+    "required_trial_status": "supported_reducibility",
+    "primary_and_replication_must_pass_independently": true,
+    "baseline_instrument_check_required": true,
+    "fidelity_and_coverage_required_before_crg": true,
+    "primary_cost_unit_crg_must_exceed_frozen_minimum": true,
+    "positive_lower_paired_crg_interval_required": true,
+    "all_required_negative_controls_must_pass": true,
+    "complete_cost_measurement_required": true,
+    "formal_v1_metric_records_required_but_not_shortcut_gating": true,
+    "geometry_specific_attribution_requires_separate_comparator_advantage_gate": true,
+    "scientific_claim_ready": false,
+    "failure_action": "preserve_failure_and_stop_without_posthoc_refit_or_scope_widening"
+  },
+  "artifact_lineage_policy": {
+    "ordered_artifacts": [
+      "consumer_binding",
+      "roster_and_generator_validation",
+      "precalibration_analysis_spec",
+      "calibration_lock",
+      "primary_evaluation",
+      "replication_evaluation"
+    ],
+    "each_artifact_binds_all_prior_ids_and_canonical_sha256": true,
+    "missing_or_mismatched_binding": "fail_closed",
+    "execution_requires_separate_explicit_authorization_at_each_consuming_stage": true
+  },
+  "artifact_policy": {
+    "generated_payload_location": "outside_git",
+    "protocol_contains_measurement_results": false,
+    "raw_activations_logits_prompts_or_model_outputs_in_git": false,
+    "report_destination_state": "absent_or_empty",
+    "aggregate_and_metadata_only_git_policy": true,
+    "negative_results_preserved": true,
+    "model_snapshot_and_source_artifact_hashes_required": true
+  },
+  "prior_evidence_firewall": {
+    "prior_neural_shortcut_or_geometry_results": "design_context_only",
+    "prior_results_can_set_new_thresholds_or_select_new_primary_queries": false,
+    "prior_consumed_primary_or_replication_groups_reusable": false,
+    "retrospective_relabeling_as_bridge_confirmation": "forbidden"
+  },
+  "ontology_compliance": {
+    "classification": "proposed_methodological_bridge_not_ontological_framework",
+    "system_and_observer_bounded": true,
+    "observation_relational_and_non_global": true,
+    "projection_surface_and_hidden_dimensions_required": true,
+    "field_manifold_curvature_claims": "not_invoked_by_CRG_trial",
+    "navigation_and_intervention": "not_invoked",
+    "failure_and_non_claim_boundaries_required": true
+  }
+}

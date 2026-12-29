@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://structural-observability.local/schema/frame-record.v0.2.json",
+  "title": "FrameRecord",
+  "type": "object",
+  "required": [
+    "projection_spec",
+    "topology_affinity_spec",
+    "telemetry_affinity_spec",
+    "normalization_spec",
+    "alpha",
+    "chart_spec",
+    "neighborhood_spec",
+    "potential_spec",
+    "operator_family",
+    "controls",
+    "fallback_policy",
+    "epsilon",
+    "seeds",
+    "config_hash"
+  ],
+  "properties": {
+    "projection_spec": {"type": "object"},
+    "topology_affinity_spec": {"type": "object"},
+    "telemetry_affinity_spec": {"type": "object"},
+    "normalization_spec": {
+      "type": "object",
+      "required": ["method"],
+      "properties": {
+        "method": {
+          "type": "string",
+          "enum": ["row_normalized", "max_scaled", "symmetric_degree", "custom"]
+        },
+        "range": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+        "custom_description": {"type": "string"}
+      },
+      "additionalProperties": true
+    },
+    "alpha": {"type": "number", "minimum": 0, "maximum": 1},
+    "chart_spec": {
+      "type": "object",
+      "required": ["method"],
+      "properties": {
+        "method": {"type": "string"},
+        "dimension": {"type": "integer", "minimum": 0},
+        "random_state": {"type": ["integer", "null"]}
+      },
+      "additionalProperties": true
+    },
+    "neighborhood_spec": {
+      "type": "object",
+      "required": ["method"],
+      "properties": {
+        "method": {"type": "string", "enum": ["knn", "threshold", "graph", "custom"]},
+        "k": {"type": ["integer", "null"], "minimum": 0},
+        "threshold": {"type": ["number", "null"]},
+        "include_self": {"type": "boolean"},
+        "tie_policy": {"type": "string"}
+      },
+      "additionalProperties": true
+    },
+    "potential_spec": {
+      "type": "object",
+      "required": ["window", "decay", "aggregation"],
+      "properties": {
+        "window": {"type": ["string", "object", "array"]},
+        "decay": {"type": ["string", "number", "object"]},
+        "aggregation": {"type": "string"},
+        "normalization": {"type": ["string", "object"]}
+      },
+      "additionalProperties": true
+    },
+    "operator_family": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "kind"],
+        "properties": {
+          "name": {"type": "string"},
+          "kind": {"type": "string"},
+          "parameters": {"type": "object"}
+        },
+        "additionalProperties": true
+      }
+    },
+    "controls": {"type": "array", "items": {"type": "string"}},
+    "fallback_policy": {
+      "type": "object",
+      "properties": {
+        "empty_neighborhood": {
+          "type": "string",
+          "enum": ["self_loop", "zero_vector", "global_mean", "skip", "undefined"]
+        },
+        "zero_row_affinity": {
+          "type": "string",
+          "enum": ["self_loop", "uniform", "zero", "drop"]
+        }
+      },
+      "additionalProperties": true
+    },
+    "epsilon": {"type": "number", "exclusiveMinimum": 0},
+    "seeds": {"type": "array", "items": {"type": "integer"}},
+    "config_hash": {"type": "string"}
+  },
+  "additionalProperties": true
+}

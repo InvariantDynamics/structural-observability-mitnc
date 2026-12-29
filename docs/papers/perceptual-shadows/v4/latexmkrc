@@ -1,0 +1,15 @@
+# latexmk configuration for Perceptual Shadows v4 (scaffold + biblatex)
+$pdf_mode = 1;
+$interaction = 'nonstopmode';
+$recorder = 1;
+
+# Use biber for biblatex
+$bibtex_use = 2;
+$biber = 'biber %O %S';
+
+# Keep build artifacts in a dedicated directory
+$out_dir = 'build';
+$aux_dir = 'build';
+
+# Extra dependencies
+$clean_ext .= ' bbl run.xml';

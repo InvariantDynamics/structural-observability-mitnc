@@ -1,0 +1,23 @@
+\section{Structural Observability and the Mutual Observability Field}
+
+\subsection{System model}
+
+Let a system \(S\) consist of agents \(A=\{a_1,\dots,a_n\}\). Each agent may observe other agents, be observed, and model its own observation process. At time \(t\), define an observability graph
+\[
+G_O(t)=(V,E,W),
+\]
+where \(V\) indexes agents, directed edges \(E\subset V\times V\) represent observability relations, and weights \(W_{ij}\) encode fidelity or bandwidth of observation from \(i\) to \(j\) \citep{ashby1956,kailath1980,ljung1999}.
+
+\subsection{Graph-to-manifold mapping}
+
+We assume an embedding functor \(\Phi\) that maps discrete relational structure to continuous geometry:
+\[
+MO(t)=\Phi(G_O(t)).
+\]
+This step is conceptually aligned with manifold learning and graph embedding results: graphs can induce Laplacians, diffusion operators, and local neighborhoods that approximate smooth geometry under regularity assumptions \citep{belkin2003,coifman2006,vonLuxburg2007}. Here, the manifold \(MO(t)\) is not ``physical space'' but an \emph{observability space}: proximity reflects epistemically meaningful coupling.
+
+\subsection{Structural observability as an inferential ceiling}
+
+Control theory defines observability as the ability to reconstruct internal state from outputs \citep{kalman1960,luenberger1971}. For nonlinear systems, observability depends on Lie derivatives and local rank conditions \citep{hermann1977,isidori1995}. In complex multi-agent systems, observability becomes structural: the topology and weights of \(G_O(t)\) bound what can be inferred even with perfect estimation. When projection collapses causally active dimensions, no amount of sampling recovers the lost structure; the limit is geometric, not statistical.
+
+This motivates a geometric observability field in which the metric encodes observation constraints, and curvature encodes the distortion introduced by projection and reflexive feedback.

@@ -1,0 +1,221 @@
+{
+  "schema_version": "so.neural_geometry_reducibility_roster_support_conformance.v0.1",
+  "conformance_id": "ngcr_pythia410m_roster_support_conformance_v0_1",
+  "conformance_status": "software_conformant_execution_blocked",
+  "evidence_class": "SOFTWARE_CONFORMANCE",
+  "claim_classification": "metadata_and_synthetic_conformance_not_neural_measurement",
+  "scientific_claim_ready": false,
+  "parent_consumer_binding": {
+    "binding_id": "pythia410m_layer12_to24_pca64_ridge_v0_1",
+    "binding_path": "projects/structural-observability-theory/computational-reducibility/protocols/neural-geometry-reducibility-consumer-binding.v0.1.json",
+    "binding_canonical_sha256": "680a3f3238a23f09ecabff352fca7f9cc8b7ca24595b7747f81e96f99897922b",
+    "reviewed_binding_commit": "1e5f70fbb52d589d676aed57e87d1a611b3bef5f"
+  },
+  "stage_scope": {
+    "slice_id": "roster_runner_and_support_conformance",
+    "contract_only": true,
+    "metadata_manifest_emission_authorized": true,
+    "synthetic_adapter_conformance_authorized": true,
+    "prompt_materialization_authorized": false,
+    "model_load_authorized": false,
+    "model_weight_access_authorized": false,
+    "activation_access_authorized": false,
+    "shortcut_training_authorized": false,
+    "calibration_access_authorized": false,
+    "primary_evaluation_authorized": false,
+    "replication_authorized": false,
+    "atlas_admission_authorized": false,
+    "next_artifact": "prompt_generator_snapshot_and_prior_role_attestations"
+  },
+  "producer_reference_binding": {
+    "repository": "InvariantDynamics/neural-geometry",
+    "reviewed_commit": "603b236552482479463f246892e0b538be06afd1",
+    "formal_metric_protocol_path": "protocols/metric_contracts/sno_formal_metrics_v1.json",
+    "formal_metric_protocol_canonical_sha256": "de241a2a32e0799ea6e9555e82d4a607a6e19d2035f7bc82bf88596c4cb5fbe1",
+    "formal_metric_source_path": "src/neural_geometry/formal_metrics.py",
+    "formal_metric_source_sha256": "0b4e0400a096a7f838a7e8bc479258ef94bc3d7a5f55435ab35c8853df48ce52",
+    "topology_reference_source_path": "src/neural_geometry/topology_reports.py",
+    "topology_reference_source_sha256": "d641702c0746a743f17f6dfdad8df59448cf86c47225ceb04c609eb8f86bfb3c",
+    "topology_reference_alignment_role": "synthetic_conformance_pattern_only_not_knn_adapter_implementation",
+    "runtime_dependency_created": false
+  },
+  "roster_runner_contract": {
+    "runner_id": "ngcr_metadata_roster_support_runner_v0_1",
+    "input": "validated_consumer_binding_only",
+    "output": "metadata_only_support_manifest",
+    "destination_policy": "outside_git_absent_or_empty_directory",
+    "deterministic_reconstruction": true,
+    "prompt_or_token_generation": false,
+    "model_import_or_access": false,
+    "measurement_calculation": false,
+    "support_manifest_canonical_sha256": "6d499cc96521c15279c470cadfaf982da4171ef92c4e4b7a045264b565601673"
+  },
+  "formal_support_contract": {
+    "example_id_format": "ngcr_v0_1_group_{group_index:03d}_example_{example_index:02d}",
+    "pair_id_format": "ngcr_v0_1_group_{group_index:03d}_pair_{left:02d}_{right:02d}",
+    "pair_order": "group_index_then_left_index_then_right_index_ascending",
+    "pair_membership": "all_unordered_pairs_strictly_within_one_group",
+    "pair_weighting": "uniform",
+    "cross_group_pairs": false,
+    "cross_role_pairs": false,
+    "scale_fit_support": "METRIC_SCALE_FIT_only",
+    "evaluation_supports": [
+      "CALIBRATION",
+      "PRIMARY_EVALUATION",
+      "REPLICATION"
+    ],
+    "local_radius_rule": "quantile_0_10_of_positive_intrinsic_distances_on_METRIC_SCALE_FIT",
+    "quantile_method": "linear_type7_zero_based",
+    "zero_intrinsic_pairs_in_evaluation": "included",
+    "support_identity_summary": {
+      "group_count": 100,
+      "example_count": 1600,
+      "pair_count": 12000,
+      "ordered_example_rows_canonical_sha256": "47deac50856087b4357eb24038052ce294a17e03dd238e48482f6854e281424b",
+      "ordered_pair_rows_canonical_sha256": "27c0437f4adde7895449298de330012ea8830b60f00aa5e828d52cc1e7eeecf7",
+      "scale_calibration_support": {
+        "support_id": "ngcr_v0_1_metric_scale_fit_pair_support",
+        "pair_count": 1200,
+        "ordered_pair_ids_canonical_sha256": "7c6a61363495447181f5b773cab983850b9aa934cc0c120467fee047fd7c8ba9"
+      },
+      "evaluation_supports": {
+        "CALIBRATION": {
+          "evaluation_support_id": "ngcr_v0_1_calibration_pair_support",
+          "coverage_support_id": "ngcr_v0_1_calibration_example_support",
+          "example_count": 240,
+          "pair_count": 1800,
+          "ordered_example_ids_canonical_sha256": "535072500b8700ce8a4e0daaf79576b308a801f9fcfebe5e8a75528ec274900e",
+          "ordered_pair_ids_canonical_sha256": "37c5a5913e15edabda95e527de0af59c6218756c599b2cdf69d8bb9d01f567f8"
+        },
+        "PRIMARY_EVALUATION": {
+          "evaluation_support_id": "ngcr_v0_1_primary_evaluation_pair_support",
+          "coverage_support_id": "ngcr_v0_1_primary_evaluation_example_support",
+          "example_count": 240,
+          "pair_count": 1800,
+          "ordered_example_ids_canonical_sha256": "2cadc571037d3907947cf0edd32afc091909489da4e38c630a2a7972aefcc303",
+          "ordered_pair_ids_canonical_sha256": "e2e671e6faa08e2c601027a5d35bbeee8d9bba6f4eb323928e4e6745cb7aa266"
+        },
+        "REPLICATION": {
+          "evaluation_support_id": "ngcr_v0_1_replication_pair_support",
+          "coverage_support_id": "ngcr_v0_1_replication_example_support",
+          "example_count": 160,
+          "pair_count": 1200,
+          "ordered_example_ids_canonical_sha256": "224e27b9ba4f6616161f17978bcfb2f0418a1fca6a6ba92aca4a3cc9cc32e3e0",
+          "ordered_pair_ids_canonical_sha256": "875c467aa700403fa8929f084604846ac10099f1b75ba9dc52d612bc95b1dc98"
+        }
+      },
+      "bootstrap_group_hashes": {
+        "64002": "15e139a365bc936399099be180e4d4e7643d469b7d0e7548940160a17383e1d9",
+        "64003": "a9c20f8201e74ca46cce09e14fe6af299e28dec237385b15570bed6f5887bc1b"
+      }
+    }
+  },
+  "topology_adapter_contract": {
+    "adapter_id": "knn10_component_and_edge_preservation_v0_1",
+    "support": "each_evaluation_group_independently",
+    "node_count_per_group": 16,
+    "neighbor_count": 10,
+    "self_neighbor": false,
+    "neighbor_order": "distance_ascending_then_example_index",
+    "edge_direction": "directed_for_neighbor_jaccard",
+    "component_graph": "undirected_union_of_directed_knn_edges",
+    "group_component_rule": "intrinsic_count_equals_frame_count",
+    "aggregate_neighbor_jaccard": "mean_over_all_role_nodes",
+    "minimum_mean_neighbor_jaccard": 0.8,
+    "role_pass_rule": "all_group_component_rules_pass_and_role_mean_neighbor_jaccard_at_least_0_80",
+    "missing_nonfinite_or_asymmetric_input": "fail_closed",
+    "actual_topology_result_id": null,
+    "actual_topology_result_canonical_sha256": null
+  },
+  "formal_metric_input_binding": {
+    "bound_formal_v1_fields": [
+      "expected_distances",
+      "observed_distances",
+      "evaluation_pair_ids",
+      "evaluation_support_id",
+      "scale_policy",
+      "scale_calibration_id",
+      "calibration_pair_ids",
+      "calibration_expected_distances",
+      "calibration_observed_distances",
+      "coverage_observed_support",
+      "coverage_declared_support",
+      "coverage_method",
+      "coverage_support_id",
+      "stability_observed_distance_sets",
+      "stability_frame_ids",
+      "stability_manifest_id",
+      "topology_preserved",
+      "topology_adapter_id",
+      "topology_result_id",
+      "topology_result_sha256",
+      "local_radius"
+    ],
+    "unbound_formal_v1_fields": [
+      "guidance_vectors",
+      "guidance_source_ids",
+      "guidance_manifest_id",
+      "guidance_orientation_rule"
+    ],
+    "scale_policy": "disjoint_calibration_support",
+    "calibration_support_id": "ngcr_v0_1_metric_scale_fit_pair_support",
+    "stability_frame_ids": [
+      "base",
+      "training_only_standardized_pca64_bootstrap_seed_64002",
+      "training_only_standardized_pca64_bootstrap_seed_64003"
+    ],
+    "base_frame_alias": {
+      "consumer_frame_id": "training_only_standardized_pca64_v0_1",
+      "producer_required_frame_id": "base"
+    },
+    "observer_frame_argument": {
+      "bound_fields": {
+        "system": "EleutherAI/pythia-410m-deduped@c4fc8d586d62df497f1f9b69d66d3ca419992d3e",
+        "state": "layer12_final_nonpadding_token_residual_vector",
+        "projection": "training_only_standardized_pca64_v0_1",
+        "intrinsic_distance_metric": "euclidean_l2",
+        "intrinsic_distance_unit": "raw_float64_layer12_residual_coordinate",
+        "frame_distance_metric": "euclidean_l2",
+        "frame_distance_unit": "pca64_float64_coordinate"
+      },
+      "unbound_fields": [
+        "guidance_coordinate_frame"
+      ],
+      "status": "partially_bound_guidance_coordinate_frame_blocks_builder"
+    },
+    "guidance_fields_disposition": "LGDisc_v1_deferred_and_unbound_fields_block_monolithic_report_builder",
+    "monolithic_formal_report_builder_authorized": false,
+    "formal_metric_values_computed": false
+  },
+  "synthetic_conformance_binding": {
+    "fixture_count": 2,
+    "fixture_ids": [
+      "identity_preserving",
+      "node_relabeling_destructive"
+    ],
+    "expected_overall_pass": true,
+    "synthetic_conformance_canonical_sha256": "812518c33795ba4b83d86a34a71d522d34cf0abae3d94277f9e1a9243bccabe0",
+    "claim_classification": "adapter_behavior_not_neural_topology_evidence",
+    "actual_topology_result_bound": false
+  },
+  "remaining_execution_blockers": {
+    "blockers": [
+      "model_snapshot_byte_attestation_unbound",
+      "prior_consumed_role_disposition_unbound",
+      "prompt_generator_and_materialized_roster_conformance_absent",
+      "actual_topology_attestation_unbound",
+      "consumer_model_runner_implementation_absent",
+      "precalibration_analysis_spec_absent"
+    ],
+    "all_must_be_resolved_by_hash_bound_successors": true,
+    "model_or_measurement_execution_authorized": false,
+    "scientific_claim_ready": false
+  },
+  "artifact_policy": {
+    "git_tracked_outputs": "contract_validator_tests_and_documentation_only",
+    "generated_manifest_destination": "outside_git_absent_or_empty_directory",
+    "raw_prompts_token_ids_activations_logits_or_model_outputs_in_git": false,
+    "negative_conformance_cases_preserved": true,
+    "runtime_dependency_on_neural_geometry": false
+  }
+}

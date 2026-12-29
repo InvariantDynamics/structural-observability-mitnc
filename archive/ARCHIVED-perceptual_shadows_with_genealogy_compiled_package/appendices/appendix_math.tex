@@ -1,0 +1,97 @@
+\section{Mathematical Appendix: Dimensional-Time and Observability Geometry}
+
+This appendix formalizes the core constructions used in the main text and provides brief interpretive treatments for each formula. The mathematical ingredients are standard in differential geometry \citep{doCarmo1992,lee2018,spivak1999} and information geometry \citep{amari2000,amari2016,nielsen2020}, but the application to reflexive observability is new.
+
+\subsection{A.1 Observability graph}
+
+Let \(A=\{a_1,\dots,a_n\}\) be agents. Define an observability graph
+\[
+G_O(t)=(V,E,W)
+\]
+with directed edges and weights encoding observation fidelity \citep{kailath1980,ljung1999}. \emph{Interpretation:} this is the discrete skeleton of who can see whom, and with what quality.
+
+\subsection{A.2 Graph-to-manifold mapping}
+
+Assume an embedding \(\Phi\) mapping relational structure to a smooth manifold
+\[
+MO(t)=\Phi(G_O(t)).
+\]
+\emph{Interpretation:} the mutual observability field is a continuous geometry whose neighborhoods reflect epistemic coupling. To avoid a ``black-box'' embedding, \(\Phi\) may be instantiated using spectral and manifold learning constructions that turn graphs into smooth coordinates under regularity assumptions: Laplacian eigenmaps and graph Laplacians \citep{belkin2003,chung1997,vonLuxburg2007}, diffusion maps and diffusion distances \citep{coifman2006}, or geodesic-based embeddings such as ISOMAP \citep{tenenbaum2000}. In practice, \(\Phi\) should be treated as a family of maps \(\Phi_\theta\) with explicit hyperparameters (kernel bandwidth, neighborhood size, diffusion time), enabling sensitivity analysis and falsifiable predictions.
+
+\subsection{A.3 Metric tensor}
+
+Let \(g_{ij}\) be induced by weights and uncertainties:
+\[
+g_{ij}=f(W_{ij},\delta_{ij},\sigma_{ij}).
+\]
+The line element is
+\[
+ds^2=g_{ij}dx^i dx^j.
+\]
+\emph{Interpretation:} the metric encodes local ``distance'' in observability space: how easily one agent can infer another. Mathematically, \(g\) must be symmetric and positive-definite. One principled construction is to define a divergence \(D(\theta,\theta')\) over local belief-state parameters and set \(g\) as the Hessian of \(D\) at coincidence, yielding Fisher-information style metrics in information geometry \citep{fisher1925,rao1945,amari2000}. A graph-based alternative is to compute coordinates \(y=\Phi_\theta(G_O)\in\mathbb{R}^m\) and use the pullback metric \(g = J^\top J\) from the Euclidean metric in the embedding space, where \(J\) is the Jacobian of the chart map, or to define \(g\) from diffusion distances induced by the graph Laplacian \citep{coifman2006,chung1997}.
+
+\subsection{A.4 Connection and curvature}
+
+The Levi-Civita connection is uniquely determined by \(g\). Christoffel symbols:
+\[
+\Gamma^{k}_{ij}=\frac12 g^{kl}(\partial_i g_{jl}+\partial_j g_{il}-\partial_l g_{ij}).
+\]
+Riemann curvature:
+\[
+R^{l}_{ijk}=\partial_j\Gamma^{l}_{ik}-\partial_i\Gamma^{l}_{jk}+\Gamma^{m}_{ik}\Gamma^{l}_{jm}-\Gamma^{m}_{jk}\Gamma^{l}_{im}.
+\]
+\emph{Interpretation:} curvature measures how parallel transport and geodesics deviate from Euclidean expectation; here it quantifies structural distortion introduced by evolving observability constraints \citep{petersen2006}.
+
+\subsection{A.5 Perceptual shadow}
+
+Define perceptual shadow as projection residual:
+\[
+PS(t)=\Pi_k(MO(t)) - MO(t).
+\]
+\emph{Interpretation:} dashboards and models are projections; the residual is the suppressed structure that remains causally active.
+
+\subsection{A.6 Noise as curvature norm}
+
+Define noise as curvature induced by projection:
+\[
+N=\kappa(MO,\Pi_k),
+\]
+and operationalize it as a curvature norm, e.g.
+\[
+N(t)=\|R_{ijkl}(t)\|_F.
+\]
+\emph{Interpretation:} the Frobenius norm aggregates curvature magnitude; tensor norms provide a stable scalar diagnostic of geometric distortion \citep{horn2012}. Importantly, we do \emph{not} claim that intrinsic curvature implies stochasticity; a curved but stable manifold can be perfectly deterministic. Rather, \(N(t)\) is intended as a proxy for \emph{projection-induced inconsistency} and path dependence in the induced representational geometry: holonomy, geodesic deviation, and sensitivity of inference to coordinate choice \citep{petersen2006,lee2018}. Depending on application, alternative scalars may be preferable (Ricci scalar, sectional curvature summaries, or geodesic deviation invariants). When the substrate is discrete, one may substitute graph-curvature notions such as Ollivier--Ricci or Forman curvature \citep{ollivier2009,forman2003}.
+
+\subsection{A.7 Dimensional-time}
+
+Dimensional-time \(\tau_d\) governs topological evolution:
+\[
+\frac{d\,MO}{d\tau_d}\neq 0.
+\]
+\emph{Interpretation:} epistemic time is tracked by changes in representational degrees of freedom (measurement, ontology, model class), not only by clocks \citep{kuhn1962}.
+
+\subsection{A.8 Decision strings as geodesics}
+
+Decision trajectories (``decision strings'') can be represented as geodesics:
+\[
+\frac{d^2 x^i}{d\tau_d^2}+\Gamma^{i}_{jk}\frac{dx^j}{d\tau_d}\frac{dx^k}{d\tau_d}=0.
+\]
+\emph{Interpretation:} stable decision-making corresponds to geodesic stability; curvature induces divergence and hence decision instability \citep{katok1995,strogatz2015}.
+
+\subsection{A.9 Structural observability bound}
+
+One possible scalar observability functional is:
+\[
+SO(t)=\int_{MO} e^{-N(t)}\,dV.
+\]
+\emph{Interpretation:} as curvature grows, effective observability decays; the exponential form mirrors entropy-weighted integrals common in statistical physics and information geometry \citep{jaynes2003,amari2000}.
+
+\subsection{A.10 Force perturbations}
+
+Let exogenous or endogenous ``forces'' perturb the metric:
+\[
+g_{ij}=g^{(0)}_{ij}+\sum_k \alpha_k \Delta g^{(k)}_{ij},
+\qquad
+R_{ijkl}=\sum_k \alpha_k R^{(k)}_{ijkl}.
+\]
+\emph{Interpretation:} structured perturbations to observability (policy shifts, platform migrations, incentives) deform the metric and propagate into curvature. Linear superposition is a first-order approximation; higher-order couplings are expected in realistic settings \citep{barYam1997}.

@@ -1,0 +1,57 @@
+name: Build reader-grade documents
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '**/*.md'
+      - 'templates/**'
+      - 'bibliography/**'
+      - 'assets/**'
+      - '.github/workflows/**'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: pandoc/latex:3.1
+
+    steps:
+      - name: Install document build dependencies
+        run: |
+          apk add --no-cache bash git
+          tlmgr install tex-gyre
+          install -d /usr/share/fonts/tex-gyre
+          cp /opt/texlive/texdir/texmf-dist/fonts/opentype/public/tex-gyre/*.otf \
+            /usr/share/fonts/tex-gyre/
+          fc-cache -f
+
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Check build script exists
+        run: |
+          if [ ! -x tools/build_docs.sh ]; then
+            echo "tools/build_docs.sh not found or not executable"
+            exit 1
+          fi
+
+      - name: Build reader documents
+        shell: bash
+        run: |
+          set -o pipefail
+          chmod +x tools/build_docs.sh
+          tools/build_docs.sh 2>&1 | tee build_docs.log
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: reader-docs
+          path: build/
+          if-no-files-found: error
+
+      - name: Upload build log on failure
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: build-docs-log
+          path: build_docs.log

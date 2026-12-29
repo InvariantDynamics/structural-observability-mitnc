@@ -1,0 +1,304 @@
+{
+  "schema_version": "so.eca_reducibility_protocol.v0.1",
+  "protocol_id": "eca_reducibility_benchmark_v0_1",
+  "claim_classification": "contract_only_not_measurement_evidence",
+  "scientific_claim_ready": false,
+  "goal": "Test observer-relative computational shortcut claims on deterministic elementary cellular automata.",
+  "boundary": "Synthetic elementary-cellular-automata systems, declared frames, fixed queries, fixed tolerances, and measured single-process wall-clock cost only.",
+  "non_goals": [
+    "prove absolute computational irreducibility",
+    "validate neural geometry or Structural Neural Observability",
+    "infer causal mechanisms from surrogate success",
+    "promote synthetic results into production or neural-system claims"
+  ],
+  "hypotheses": [
+    {
+      "hypothesis_id": "H_ECA_1",
+      "statement": "Observer frames expose query-relative shortcut gains that vary by rule, horizon, and query."
+    },
+    {
+      "hypothesis_id": "H_ECA_2",
+      "statement": "A frame that supports a coarse density query need not support exact-state prediction at the same horizon."
+    },
+    {
+      "hypothesis_id": "H_ECA_3",
+      "statement": "Candidate-frame performance must exceed matched no-geometry and label-permuted controls before a positive atlas entry is admissible."
+    }
+  ],
+  "systems": {
+    "family": "elementary_cellular_automata",
+    "rules": [
+      0,
+      30,
+      110
+    ],
+    "recognition_library": [
+      0,
+      30,
+      110
+    ],
+    "out_of_library_rule": 54,
+    "out_of_library_decision": "ABSTAIN",
+    "width": 64,
+    "boundary_condition": "periodic",
+    "instances_per_seed": 8
+  },
+  "queries": [
+    {
+      "query_id": "mean_density_h8",
+      "observable": {
+        "kind": "mean_cell_density",
+        "spatial_scope": "all_cells"
+      },
+      "horizon": 8,
+      "tolerance": 0.08,
+      "error_metric": "mean_absolute_error"
+    },
+    {
+      "query_id": "mean_density_h16",
+      "observable": {
+        "kind": "mean_cell_density",
+        "spatial_scope": "all_cells"
+      },
+      "horizon": 16,
+      "tolerance": 0.1,
+      "error_metric": "mean_absolute_error"
+    },
+    {
+      "query_id": "exact_state_h8",
+      "observable": {
+        "kind": "binary_cell_state",
+        "spatial_scope": "all_cells"
+      },
+      "horizon": 8,
+      "tolerance": 0.25,
+      "error_metric": "cell_error_rate"
+    },
+    {
+      "query_id": "exact_state_h16",
+      "observable": {
+        "kind": "binary_cell_state",
+        "spatial_scope": "all_cells"
+      },
+      "horizon": 16,
+      "tolerance": 0.35,
+      "error_metric": "cell_error_rate"
+    }
+  ],
+  "frames": [
+    {
+      "frame_id": "raw_identity",
+      "role": "PRESERVING_CONTROL",
+      "transform": "identity"
+    },
+    {
+      "frame_id": "block_density_8",
+      "role": "CANDIDATE_FRAME",
+      "transform": "contiguous_block_means",
+      "block_width": 8
+    },
+    {
+      "frame_id": "random_projection_16",
+      "role": "CANDIDATE_FRAME",
+      "transform": "fixed_seeded_gaussian_projection",
+      "dimension": 16,
+      "projection_seed": 701
+    },
+    {
+      "frame_id": "no_geometry_match_candidate",
+      "role": "NO_GEOMETRY_CONTROL",
+      "transform": "seeded_independent_gaussian_features"
+    },
+    {
+      "frame_id": "label_permuted",
+      "role": "DESTRUCTIVE_CONTROL",
+      "transform": "seeded_training_target_permutation"
+    }
+  ],
+  "split_policy": {
+    "assignment_unit": "latent_fixture_instance",
+    "cross_role_overlap_policy": "zero_for_every_seed_namespace_and_latent_instance_id",
+    "roles": [
+      {
+        "role": "METRIC_TRAINING",
+        "latent_instance_id_prefix": "metric_training",
+        "allowed_use": "fit_fixed_ridge_surrogate_only",
+        "seeds": {
+          "latent_generation": [
+            1001,
+            1002
+          ],
+          "observation_noise": [
+            1101,
+            1102
+          ],
+          "missingness": [
+            1201,
+            1202
+          ],
+          "control_transform": [
+            1301,
+            1302
+          ]
+        }
+      },
+      {
+        "role": "CALIBRATION",
+        "latent_instance_id_prefix": "calibration",
+        "allowed_use": "reserved_for_future_threshold_calibration_not_used_in_v0_1",
+        "seeds": {
+          "latent_generation": [
+            2001,
+            2002
+          ],
+          "observation_noise": [
+            2101,
+            2102
+          ],
+          "missingness": [
+            2201,
+            2202
+          ],
+          "control_transform": [
+            2301,
+            2302
+          ]
+        }
+      },
+      {
+        "role": "PRIMARY_EVALUATION",
+        "latent_instance_id_prefix": "primary_evaluation",
+        "allowed_use": "evaluate_once_against_frozen_protocol_only",
+        "seeds": {
+          "latent_generation": [
+            3001,
+            3002
+          ],
+          "observation_noise": [
+            3101,
+            3102
+          ],
+          "missingness": [
+            3201,
+            3202
+          ],
+          "control_transform": [
+            3301,
+            3302
+          ]
+        }
+      },
+      {
+        "role": "REPLICATION",
+        "latent_instance_id_prefix": "replication",
+        "allowed_use": "independent_replication_against_same_frozen_protocol_only",
+        "seeds": {
+          "latent_generation": [
+            4001,
+            4002
+          ],
+          "observation_noise": [
+            4101,
+            4102
+          ],
+          "missingness": [
+            4201,
+            4202
+          ],
+          "control_transform": [
+            4301,
+            4302
+          ]
+        }
+      }
+    ]
+  },
+  "seed_namespace_policy": {
+    "namespaces": [
+      "latent_generation",
+      "observation_noise",
+      "missingness",
+      "control_transform"
+    ],
+    "same_configuration_and_seed": "byte_identical_semantic_payload",
+    "different_latent_generation_seed": "semantic_payload_sha256_must_change",
+    "identifier_only_seed_effect": "forbidden"
+  },
+  "observation_policy": {
+    "observation_noise_bit_flip_probability": 0.02,
+    "missingness_probability": 0.02,
+    "missing_value_fill": 0
+  },
+  "surrogate_policy": {
+    "algorithm_class": "closed_form_ridge_v0",
+    "ridge_alpha": 1.0,
+    "intercept": true,
+    "threshold_for_binary_state": 0.5,
+    "parameter_selection": "fixed_in_protocol",
+    "calibration_split_used": false
+  },
+  "control_policy": {
+    "required_controls": [
+      "label_permuted",
+      "no_geometry",
+      "replication_within_tolerance"
+    ],
+    "expected_decision_usage": "posthoc_gate_comparison_only",
+    "failed_controls": "preserve_and_block_atlas_entry",
+    "comparison_rule": "candidate_error_strictly_less_than_control_error"
+  },
+  "provenance_firewall": {
+    "observer_adapter_allowed_inputs": [
+      "observed_frame"
+    ],
+    "observer_adapter_forbidden_inputs": [
+      "latent_truth",
+      "future_state",
+      "scoring_target",
+      "expected_control_decision"
+    ],
+    "same_latent_and_nuisance_instances_across_frames": true,
+    "scoring_feedback_to_observer_adapter": "forbidden"
+  },
+  "cost_policy": {
+    "unit": "wall_time_seconds",
+    "measurement_method": "measured",
+    "clock": "perf_counter",
+    "components": [
+      "baseline_execution",
+      "baseline_verification",
+      "frame_construction",
+      "training",
+      "shortcut_inference",
+      "shortcut_verification"
+    ],
+    "training_includes_target_generation": true,
+    "amortization_queries": "primary_evaluation_query_count",
+    "minimum_log_gain": 0.0
+  },
+  "artifact_policy": {
+    "generated_payload_location": "outside_git",
+    "report_destination_state": "absent_or_empty",
+    "raw_latent_or_observed_states_written": false,
+    "negative_results_preserved": true,
+    "exact_file_set": [
+      "benchmark_report.json",
+      "validation.json",
+      "summary.md",
+      "manifest.json"
+    ]
+  },
+  "neural_geometry_alignment": {
+    "repository": "InvariantDynamics/neural-geometry",
+    "reviewed_branch": "codex/stage2-known-geometry-preregistration",
+    "reviewed_head": "111bcd6fa29afacee262c7c16660f946c1c614ee",
+    "known_geometry_protocol_path": "protocols/measurement_contracts/known_geometry_measurement_protocol_v1.json",
+    "known_geometry_protocol_id": "known_geometry_measurement_protocol_v1",
+    "known_geometry_protocol_canonical_sha256": "e1bcfbca779a8a6461f2b436e93691a8f9b050526e894b7da33047b3f73e1d70",
+    "formal_metric_protocol_path": "protocols/metric_contracts/sno_formal_metrics_v1.json",
+    "formal_metric_protocol_id": "sno_formal_metrics_v1_reference_contract",
+    "formal_metric_protocol_canonical_sha256": "de241a2a32e0799ea6e9555e82d4a607a6e19d2035f7bc82bf88596c4cb5fbe1",
+    "alignment_scope": "governance_semantics_only",
+    "metric_relation": "CRG_is_distinct_from_PS_SO_LGD_OME_and_does_not_validate_them"
+  }
+}

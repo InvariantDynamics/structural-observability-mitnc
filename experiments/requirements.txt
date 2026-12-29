@@ -1,0 +1,13 @@
+# Baseline scientific stack for this experiments area
+numpy
+pandas
+networkx
+matplotlib
+scikit-learn
+scipy
+jsonschema>=4.20,<5
+
+# Jupyter
+jupyterlab
+notebook
+ipykernel

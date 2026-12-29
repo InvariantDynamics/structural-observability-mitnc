@@ -1,0 +1,6 @@
+\section{Local Surrogates and Constrained Inference}
+\label{sec:surrogates}
+
+We evaluate neighborhood-bounded surrogates as a mitigation: instead of attempting global explanation, fit local predictive models restricted to the embedded neighborhood of interest. In the notebook we use a spline-based surrogate as a drop-in placeholder for KAN-style models, trained per neighborhood to predict near-future error rate for the neighborhood center.
+
+This reframes mitigation as \emph{constrained hypothesis search}: reduce the search space to what is locally identifiable under the current frame, and explicitly surface where the shadow makes the hypothesis space underdetermined.

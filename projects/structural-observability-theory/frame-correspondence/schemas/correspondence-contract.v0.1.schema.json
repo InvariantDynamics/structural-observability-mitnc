@@ -1,0 +1,183 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://invariantdynamics.io/schemas/correspondence-contract.v0.1.schema.json",
+  "title": "F03 frame correspondence contract v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "contract_id",
+    "purpose",
+    "source_frame_id",
+    "target_frame_id",
+    "comparison_domain",
+    "kind",
+    "directionality",
+    "transform_spec",
+    "divergence",
+    "tolerance",
+    "translation_warrant",
+    "semantic_alignment",
+    "aperture",
+    "uncertainty_propagation",
+    "validity_scope",
+    "non_claims"
+  ],
+  "properties": {
+    "schema_version": { "const": "0.1" },
+    "contract_id": { "$ref": "#/$defs/nonemptyString" },
+    "purpose": { "$ref": "#/$defs/nonemptyString" },
+    "source_frame_id": { "$ref": "#/$defs/nonemptyString" },
+    "target_frame_id": { "$ref": "#/$defs/nonemptyString" },
+    "comparison_domain": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["state_type", "support", "time_window"],
+      "properties": {
+        "state_type": { "enum": ["vector", "distribution"] },
+        "support": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["source_dimension", "target_dimension"],
+          "properties": {
+            "source_dimension": { "type": "integer", "minimum": 1 },
+            "target_dimension": { "type": "integer", "minimum": 1 }
+          }
+        },
+        "time_window": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["start", "end"],
+          "properties": {
+            "start": { "type": "number" },
+            "end": { "type": "number" }
+          }
+        }
+      }
+    },
+    "kind": { "enum": ["affine_bijection", "stochastic_kernel"] },
+    "directionality": { "enum": ["bidirectional", "source_to_target"] },
+    "transform_spec": { "type": "object" },
+    "divergence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "units"],
+      "properties": {
+        "name": { "enum": ["euclidean_l2", "total_variation"] },
+        "units": { "$ref": "#/$defs/nonemptyString" }
+      }
+    },
+    "tolerance": { "type": "number", "minimum": 0 },
+    "translation_warrant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "basis"],
+      "properties": {
+        "status": { "enum": ["warranted", "absent", "contested"] },
+        "basis": { "$ref": "#/$defs/nonemptyString" }
+      }
+    },
+    "semantic_alignment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["units", "temporal"],
+      "properties": {
+        "units": { "enum": ["compatible", "converted", "incompatible"] },
+        "temporal": { "enum": ["aligned", "bounded_lag", "unaligned"] }
+      }
+    },
+    "aperture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "target"],
+      "properties": {
+        "source": { "enum": ["sufficient", "insufficient"] },
+        "target": { "enum": ["sufficient", "insufficient"] }
+      }
+    },
+    "uncertainty_propagation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["method"],
+      "properties": {
+        "method": { "$ref": "#/$defs/nonemptyString" }
+      }
+    },
+    "validity_scope": { "$ref": "#/$defs/nonemptyString" },
+    "non_claims": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/nonemptyString" }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "kind": { "const": "affine_bijection" } } },
+      "then": {
+        "properties": {
+          "directionality": { "const": "bidirectional" },
+          "comparison_domain": {
+            "properties": { "state_type": { "const": "vector" } }
+          },
+          "transform_spec": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["matrix", "offset"],
+            "properties": {
+              "matrix": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": { "type": "number" }
+                }
+              },
+              "offset": {
+                "type": "array",
+                "minItems": 1,
+                "items": { "type": "number" }
+              }
+            }
+          },
+          "divergence": {
+            "properties": { "name": { "const": "euclidean_l2" } }
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "kind": { "const": "stochastic_kernel" } } },
+      "then": {
+        "properties": {
+          "directionality": { "const": "source_to_target" },
+          "comparison_domain": {
+            "properties": { "state_type": { "const": "distribution" } }
+          },
+          "transform_spec": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["kernel"],
+            "properties": {
+              "kernel": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": { "type": "number", "minimum": 0, "maximum": 1 }
+                }
+              }
+            }
+          },
+          "divergence": {
+            "properties": { "name": { "const": "total_variation" } }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "nonemptyString": { "type": "string", "minLength": 1 }
+  }
+}

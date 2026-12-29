@@ -1,0 +1,75 @@
+\documentclass[12pt]{article}
+
+\usepackage{geometry}
+\geometry{margin=1in}
+
+\usepackage{setspace}
+\onehalfspacing
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{mathtools}
+\usepackage[numbers]{natbib}
+
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=black,
+  urlcolor=black
+}
+
+\usepackage{csquotes}
+
+\title{Perceptual Shadows:\\
+Noise as a Mutual Observability Field in Complex Systems}
+
+\author{Zachary C. Nickens}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We propose a geometric reframing of noise in complex adaptive systems as a manifestation of mutual observability among distributed agents. Introducing the Mutual Observability Field (MOF), we show that noise corresponds to curvature induced by projection of evolving observability topologies embedded in higher-order dimensional-time. This framework unifies structural observability, integrated force perturbations, and decision-trajectory dynamics into a single geometric narrative of perception, entropy, and instability. The core claim is that ``noise'' in reflexive systems is often a legible residue of suppressed structure rather than irreducible randomness \citep{shannon1948,amari2000,kailath1980,doCarmo1992,lee2018}.
+\end{abstract}
+
+\clearpage
+\section*{Extended Introduction: A Genealogy of Observability Failure}
+\addcontentsline{toc}{section}{Extended Introduction: A Genealogy of Observability Failure}
+
+\input{genealogy/genealogy}
+\input{genealogy/genealogy-endnotes}
+
+\clearpage
+
+\newpage
+\tableofcontents
+\newpage
+
+\input{sections/01_introduction}
+\input{sections/02_dimensional_time}
+\input{sections/03_structural_observability}
+\input{sections/04_perceptual_shadows}
+\input{sections/05_superbraid}
+\input{sections/06_historiography}
+\input{sections/07_modeling}
+\input{sections/08_projection_first}
+\input{sections/09_conclusion}
+
+\appendix
+\input{appendices/appendix_math}
+
+\newpage
+\section*{Discursive Endnotes (Clusters)}
+\input{endnotes/endnote_clusters}
+
+\newpage
+\section*{References}
+% Comprehensive bibliographies: include cited and uncited works for referee completeness.
+\nocite{*}
+\bibliographystyle{plainnat}
+\bibliography{bib/genealogy,bib/perceptual_shadows_philosophy,bib/perceptual_shadows_math}
+
+\end{document}

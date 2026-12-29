@@ -1,0 +1,35 @@
+{
+  "artifact": "ps3-constructed-guidance-failure-reference-v4.4.5",
+  "result_scope": "Immutable seed-505 execution-adapter failure; no PS-3 scientific effect result.",
+  "raw_file_sha256": {
+    "execution-state.json": "2559f1e90a995d94963fd72f0ff07e64af35d331651da1ed70b393a9a90e4273",
+    "failure-record.json": "3ac2f1ad3d0417644524c497f92f8100f6394f6f474c3eaace875ebe8ba25dc6",
+    "preaccess-validation.json": "9805cad2356f880eb74de1eba98010da5ba248d124c80dc6ebb0506d302cbccb"
+  },
+  "expected_state": {
+    "status": "FAILED_AFTER_ACCESS_NO_RERUN",
+    "base_seed": 505,
+    "execution_count": 1,
+    "execution_started": true,
+    "seed_505_accessed": true,
+    "result_complete": false,
+    "rerun_authorized": false
+  },
+  "expected_failure": {
+    "classification": "EXECUTION_ADAPTER_CONTRACT_FAILURE",
+    "exception_type": "KeyError",
+    "exception_value": "minimum_full_observation_distance",
+    "source_path": "experiments/src/ps_suite/ps1_constructed_collapse.py",
+    "source_line": 358,
+    "execution_count": 1,
+    "seed_505_accessed": true,
+    "result_complete": false,
+    "scientific_effect_result_emitted": false,
+    "rerun_authorized": false,
+    "terminal_state": "FAILED_AFTER_ACCESS_NO_RERUN"
+  },
+  "prohibited_result_files": [
+    "constructed-guidance-report.json",
+    "constructed-guidance-report.md"
+  ]
+}

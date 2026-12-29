@@ -1,0 +1,14 @@
+title = "Structural Observability gitleaks configuration"
+
+[extend]
+useDefault = true
+
+# False positives: JSON field names matched by generic-api-key.
+[allowlist]
+description = "False positives: field names in frozen experiment contracts"
+regexTarget = "match"
+regexes = [
+  'preaccess[-_]validation',
+  'tokenizer_revision',
+  'unresolved-access-and-identity',
+]

@@ -1,0 +1,39 @@
+{
+  "schema_version": "0.1",
+  "fixture_id": "f03-missing-warrant-negative-control-v0.1",
+  "contract": {
+    "schema_version": "0.1",
+    "contract_id": "cmp-unwarranted-coordinate-similarity-v0.1",
+    "purpose": "Test that numerical similarity cannot substitute for a translation warrant.",
+    "source_frame_id": "unbound-frame-a",
+    "target_frame_id": "unbound-frame-b",
+    "comparison_domain": {
+      "state_type": "vector",
+      "support": { "source_dimension": 2, "target_dimension": 2 },
+      "time_window": { "start": 0, "end": 1 }
+    },
+    "kind": "affine_bijection",
+    "directionality": "bidirectional",
+    "transform_spec": {
+      "matrix": [[1, 0], [0, 1]],
+      "offset": [0, 0]
+    },
+    "divergence": { "name": "euclidean_l2", "units": "undeclared" },
+    "tolerance": 0,
+    "translation_warrant": {
+      "status": "absent",
+      "basis": "No shared semantics, measurement definition, or construction record is available."
+    },
+    "semantic_alignment": { "units": "compatible", "temporal": "aligned" },
+    "aperture": { "source": "sufficient", "target": "sufficient" },
+    "uncertainty_propagation": { "method": "not evaluated because admissibility fails" },
+    "validity_scope": "Negative-control fixture only.",
+    "non_claims": [
+      "Equal numbers do not establish that the frame contents denote the same state."
+    ]
+  },
+  "source_observation": [1, 2],
+  "target_observation": [1, 2],
+  "expected": { "status": "incomparable", "divergence": null },
+  "boundary": "Negative control must fail closed without computing a distance."
+}

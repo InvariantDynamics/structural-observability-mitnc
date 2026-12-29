@@ -1,0 +1,27 @@
+{
+  "fixture_id": "FOG2-HUGHES-STYLE-SPLIT-CHANNEL-v0.1",
+  "status": "synthetic_formal_validation_only",
+  "resource_profile": {
+    "design_samples_per_class": 8,
+    "estimator": "unsmoothed relative-frequency cell classifier",
+    "compute_budget": "same exact counting procedure",
+    "access_signature": "same labeled design sample and observation cell",
+    "task": "equal-prior binary classification",
+    "loss": "zero-one loss"
+  },
+  "channel": {
+    "correct_probability": 0.75,
+    "subcells_per_signal": [1, 2, 4, 8]
+  },
+  "required_invariants": [
+    "observation alphabet size increases",
+    "class-observation mutual information remains constant",
+    "known-distribution Bayes accuracy remains constant",
+    "finite-sample plug-in accuracy declines between the first and last condition"
+  ],
+  "non_claims": [
+    "This is not a reproduction of every Hughes 1968 assumption.",
+    "It does not show that increasing mutual information worsens optimal decision risk.",
+    "It does not establish a universal fog law."
+  ]
+}

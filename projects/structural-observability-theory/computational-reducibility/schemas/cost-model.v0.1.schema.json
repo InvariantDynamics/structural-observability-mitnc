@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://structural-observability.local/schema/cost-model.v0.1.json",
+  "title": "CostModel",
+  "description": "Cost accounting for a matched baseline and shortcut evaluation.",
+  "type": "object",
+  "required": [
+    "cost_model_id",
+    "unit",
+    "measurement_method",
+    "evaluation_queries",
+    "amortization_queries",
+    "baseline",
+    "shortcut"
+  ],
+  "properties": {
+    "cost_model_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unit": {
+      "type": "string",
+      "enum": [
+        "wall_time_seconds",
+        "cpu_seconds",
+        "flop_estimate",
+        "joules",
+        "custom"
+      ]
+    },
+    "measurement_method": {
+      "type": "string",
+      "enum": [
+        "measured",
+        "estimated",
+        "hybrid"
+      ]
+    },
+    "evaluation_queries": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "amortization_queries": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "baseline": {
+      "type": "object",
+      "required": [
+        "execution",
+        "verification"
+      ],
+      "properties": {
+        "execution": {
+          "type": "number",
+          "minimum": 0
+        },
+        "verification": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "shortcut": {
+      "type": "object",
+      "required": [
+        "frame_construction",
+        "training",
+        "inference",
+        "verification"
+      ],
+      "properties": {
+        "frame_construction": {
+          "type": "number",
+          "minimum": 0
+        },
+        "training": {
+          "type": "number",
+          "minimum": 0
+        },
+        "inference": {
+          "type": "number",
+          "minimum": 0
+        },
+        "verification": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "custom_unit_description": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "unit": {
+            "const": "custom"
+          }
+        },
+        "required": [
+          "unit"
+        ]
+      },
+      "then": {
+        "required": [
+          "custom_unit_description"
+        ]
+      }
+    }
+  ],
+  "additionalProperties": false
+}
