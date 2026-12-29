@@ -9,7 +9,7 @@ By submitting a pull request or patch you confirm you hold the rights to contrib
 ```sh
 PYTHONPATH=experiments/src uv run \
   --with numpy --with pandas --with networkx --with matplotlib \
-  --with scikit-learn --with jsonschema --with scipy --with referencing \
+  --with scikit-learn --with jsonschema --with scipy --with referencing --with pytest \
   --python 3.12 \
   python -m unittest discover -s experiments/tests -q
 ```
